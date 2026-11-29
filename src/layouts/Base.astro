@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ADSENSE_CLIENT, GA_ID } from "../lib/site";
 
 interface Props {
   title: string;
@@ -13,8 +14,8 @@ interface Props {
 const { title, description, schema, semAnuncios = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const tituloCompleto = title.includes("CalcCDI") ? title : `${title} | CalcCDI`;
-const ADSENSE = import.meta.env.PUBLIC_ADSENSE_CLIENT;
-const GA = import.meta.env.PUBLIC_GA_ID;
+const ADSENSE = ADSENSE_CLIENT;
+const GA = GA_ID;
 const caminho = Astro.url.pathname.replace(/\/$/, "") || "/";
 const ativo = (href: string) => (href === "/" ? caminho === "/" : caminho.startsWith(href.replace(/\/$/, "")));
 const menu = [

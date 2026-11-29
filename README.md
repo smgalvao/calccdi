@@ -28,14 +28,15 @@ O workflow `.github/workflows/publicar.yml` roda a cada push no `main` e duas ve
 
 ## Configuração
 
-Variáveis do repositório (GitHub → Settings → Secrets and variables → Actions → Variables):
+Os IDs do Google ficam em `src/lib/site.ts` (`ADSENSE_CLIENT` e `GA_ID`). Eles podem ser
+sobrescritos por variáveis do repositório (GitHub → Settings → Secrets and variables → Actions → Variables):
 
 | Variável | Exemplo | Para quê |
 |---|---|---|
 | `PUBLIC_ADSENSE_CLIENT` | `ca-pub-1234567890123456` | anúncios e `ads.txt` |
 | `PUBLIC_GA_ID` | `G-XXXXXXXXXX` | Google Analytics 4 |
 
-Sem elas o site funciona normalmente, só sem anúncios e estatísticas.
+Com `GA_ID` vazio o site funciona normalmente, só sem estatísticas.
 
 Os dados do responsável pelo site (página Sobre) ficam em `src/lib/site.ts`.
 
