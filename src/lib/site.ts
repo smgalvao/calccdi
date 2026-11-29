@@ -16,4 +16,4 @@ export const DATA_POLITICAS = "2026-11-29";
 // IDs públicos do Google (aparecem no código de qualquer página). Variáveis de ambiente
 // PUBLIC_ADSENSE_CLIENT / PUBLIC_GA_ID, se definidas, têm prioridade.
 export const ADSENSE_CLIENT = import.meta.env.PUBLIC_ADSENSE_CLIENT || "ca-pub-3017453632131747";
-export const GA_ID = import.meta.env.PUBLIC_GA_ID || "";
+export const GA_ID = import.meta.env.PUBLIC_GA_ID || "G-P5J576P0C7";

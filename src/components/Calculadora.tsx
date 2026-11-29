@@ -72,6 +72,13 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
         spread: lerNumero(spread || "0"),
       });
       setResultado(r);
+      // Evento do Google Analytics (se carregado).
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      w.gtag?.("event", "calcular", {
+        percentual_cdi: lerNumero(percentual),
+        spread: lerNumero(spread || "0"),
+        dias_corridos: r.diasCorridos,
+      });
       const p = new URLSearchParams({ valor, inicio, fim, cdi: percentual, spread });
       window.history.replaceState(null, "", `?${p}`);
       requestAnimationFrame(() => refResultado.current?.focus());
