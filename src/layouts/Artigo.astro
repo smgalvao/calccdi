@@ -1,0 +1,38 @@
+---
+import Base from "./Base.astro";
+import { formatarData } from "../lib/calculo";
+
+const { frontmatter } = Astro.props as {
+  frontmatter: { titulo: string; descricao: string; publicado: string; atualizado?: string };
+};
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: frontmatter.titulo,
+  description: frontmatter.descricao,
+  datePublished: frontmatter.publicado,
+  dateModified: frontmatter.atualizado ?? frontmatter.publicado,
+  inLanguage: "pt-BR",
+  mainEntityOfPage: url,
+  author: { "@type": "Organization", name: "CalcCDI", url: "https://calccdi.com.br/sobre" },
+  publisher: { "@type": "Organization", name: "CalcCDI", url: "https://calccdi.com.br/" },
+};
+---
+
+<Base title={frontmatter.titulo} description={frontmatter.descricao} schema={schema}>
+  <nav class="migalhas" aria-label="Você está em">
+    <a href="/">Início</a> › <a href="/artigos/">Artigos</a>
+  </nav>
+  <article class="prosa">
+    <h1>{frontmatter.titulo}</h1>
+    <p class="pequeno">
+      Por <a href="/sobre/">CalcCDI</a> · Atualizado em {formatarData(frontmatter.atualizado ?? frontmatter.publicado)}
+    </p>
+    <slot />
+    <aside class="cartao" style="margin-top: 32px">
+      <strong>Faça a conta com os seus números.</strong> A <a href="/">calculadora do CDI</a> usa a taxa oficial de
+      cada dia útil e já desconta IR e IOF.
+    </aside>
+  </article>
+</Base>

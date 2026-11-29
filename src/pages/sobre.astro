@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import { AUTOR, EMAIL_CONTATO } from "../lib/site";
+---
+
+<Base
+  title="Sobre o CalcCDI"
+  description="Quem faz o CalcCDI, de onde vêm os dados do CDI e como os cálculos são feitos."
+  semAnuncios
+>
+  <article class="prosa">
+    <h1>Sobre o CalcCDI</h1>
+    <p class="lead">
+      O CalcCDI é uma calculadora gratuita e independente para descobrir quanto rende um investimento atrelado ao CDI,
+      com dados oficiais e a conta feita do jeito certo: dia útil por dia útil.
+    </p>
+
+    {
+      AUTOR.nome && (
+        <>
+          <h2>Quem faz</h2>
+          <p>
+            O CalcCDI é feito por <strong>{AUTOR.nome}</strong>. {AUTOR.bio}
+            {AUTOR.linkedin && (
+              <>
+                {" "}
+                <a href={AUTOR.linkedin} rel="me noopener">
+                  LinkedIn
+                </a>
+                .
+              </>
+            )}
+          </p>
+        </>
+      )
+    }
+
+    <h2>Por que este site existe</h2>
+    <p>
+      Muita gente calcula o rendimento do CDI com a taxa de hoje aplicada ao período todo, o que dá resultado errado
+      sempre que a Selic muda. O CalcCDI usa a taxa oficial de cada dia, aplica o percentual do seu título e desconta IR
+      e IOF pelas tabelas vigentes, para que o número bata com o que o banco credita.
+    </p>
+
+    <h2>De onde vêm os dados</h2>
+    <p>
+      Todas as taxas vêm da série 12 do <a href="https://www3.bcb.gov.br/sgspub/" rel="noopener">Sistema Gerenciador de
+      Séries Temporais (SGS)</a> do Banco Central do Brasil, que publica a taxa DI diária desde março de 1986. O site
+      busca os dados novos automaticamente todo dia útil.
+    </p>
+
+    <h2>Como os cálculos são feitos</h2>
+    <p>
+      O passo a passo, com as fórmulas, está em
+      <a href="/artigos/como-calcular-rendimento-cdi/">como calcular o rendimento do CDI</a>. Os cálculos são testados
+      contra valores oficiais conhecidos, como o CDI acumulado de cada ano.
+    </p>
+
+    <h2>Aviso importante</h2>
+    <p>
+      O CalcCDI tem caráter informativo e educativo. Não somos uma instituição financeira, não vendemos investimentos e
+      não fazemos recomendação de investimento. Os resultados são estimativas: produtos específicos podem ter regras
+      próprias de arredondamento, carência ou tributação. Confirme sempre com a sua instituição.
+    </p>
+
+    <h2>Fale com a gente</h2>
+    <p>
+      Encontrou um erro ou tem uma sugestão? Escreva para <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a> ou
+      veja a página de <a href="/contato/">contato</a>.
+    </p>
+  </article>
+</Base>

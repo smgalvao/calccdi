@@ -1,0 +1,153 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** JSON-LD adicional (objeto ou lista) */
+  schema?: unknown;
+  /** Página sem anúncios (institucionais) */
+  semAnuncios?: boolean;
+}
+
+const { title, description, schema, semAnuncios = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const tituloCompleto = title.includes("CalcCDI") ? title : `${title} | CalcCDI`;
+const ADSENSE = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const GA = import.meta.env.PUBLIC_GA_ID;
+const caminho = Astro.url.pathname.replace(/\/$/, "") || "/";
+const ativo = (href: string) => (href === "/" ? caminho === "/" : caminho.startsWith(href.replace(/\/$/, "")));
+const menu = [
+  { href: "/", texto: "Calculadora" },
+  { href: "/historico/", texto: "Histórico do CDI" },
+  { href: "/artigos/", texto: "Artigos" },
+  { href: "/sobre/", texto: "Sobre" },
+];
+const ano = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1d5fb4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="CalcCDI" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    {/* Consent Mode v2: tudo negado por padrão no EEE/Reino Unido/Suíça até a CMP do Google registrar o consentimento. */}
+    {
+      (ADSENSE || GA) && (
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("consent", "default", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+            region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],
+          });
+          gtag("consent", "default", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        </script>
+      )
+    }
+    {
+      GA && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`} />
+          <script is:inline define:vars={{ GA }}>
+            gtag("js", new Date());
+            gtag("config", GA);
+          </script>
+        </>
+      )
+    }
+    {
+      ADSENSE && !semAnuncios && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="container topo-linha">
+        <a class="marca" href="/" aria-label="CalcCDI, página inicial">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="var(--acento)"></rect>
+            <path d="M8 22 L14 15 L18 18 L24 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Calc<strong>CDI</strong></span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            {
+              menu.map((m) => (
+                <li>
+                  <a href={m.href} aria-current={ativo(m.href) ? "page" : undefined}>
+                    {m.texto}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-grade">
+        <div>
+          <p class="rodape-marca">Calc<strong>CDI</strong></p>
+          <p class="pequeno">
+            Calculadora e histórico do CDI com dados oficiais do Banco Central do Brasil (SGS, série 12),
+            atualizados todo dia útil.
+          </p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul class="rodape-links">
+            <li><a href="/">Calculadora</a></li>
+            <li><a href="/historico/">Histórico do CDI</a></li>
+            <li><a href="/artigos/">Artigos</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+            <li><a href="/contato/">Contato</a></li>
+            <li><a href="/privacidade/">Política de Privacidade</a></li>
+            <li><a href="/termos/">Termos de Uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container">
+        <p class="pequeno aviso-legal">
+          As informações deste site têm caráter educativo e não são recomendação de investimento.
+          Confira sempre as condições do seu produto com a instituição financeira. © {ano} CalcCDI.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

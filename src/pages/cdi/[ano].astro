@@ -1,0 +1,149 @@
+---
+import Base from "../../layouts/Base.astro";
+import GraficoBarras from "../../components/GraficoBarras.astro";
+import { ANO_INICIAL_PAGINAS, anos, meses, nomeMes, ultimoDia, NOMES_MESES } from "../../lib/dados";
+import { formatarData, pct, brl, type ResumoPeriodo } from "../../lib/calculo";
+
+export function getStaticPaths() {
+  return anos
+    .filter((a) => Number(a.chave) >= ANO_INICIAL_PAGINAS)
+    .map((a) => ({ params: { ano: a.chave }, props: { resumo: a } }));
+}
+
+const { resumo } = Astro.props as { resumo: ResumoPeriodo };
+const ano = resumo.chave;
+const idx = anos.findIndex((a) => a.chave === ano);
+const anterior = anos[idx - 1];
+const proximo = anos[idx + 1];
+const emCurso = idx === anos.length - 1;
+const mesesAno = meses.filter((m) => m.chave.startsWith(ano));
+const maior = mesesAno.reduce((x, y) => (y.acumulado > x.acumulado ? y : x));
+const menor = mesesAno.reduce((x, y) => (y.acumulado < x.acumulado ? y : x));
+const exemplo = 10000 * (1 + resumo.acumulado);
+const variacao = anterior ? resumo.ultimaTaxaAnual - anterior.ultimaTaxaAnual : 0;
+const vizinhos = anos.filter((a) => Number(a.chave) >= ANO_INICIAL_PAGINAS);
+const descricao = emCurso
+  ? `CDI de ${ano}: acumulado de ${pct(resumo.acumulado)} até ${formatarData(ultimoDia)}, mês a mês, com dias úteis e taxa atual. Dados oficiais do Banco Central.`
+  : `CDI de ${ano}: acumulado de ${pct(resumo.acumulado)} no ano, mês a mês, com dias úteis e a taxa de cada mês. Dados oficiais do Banco Central.`;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: `CDI ${ano} mês a mês`,
+  description: descricao,
+  url: `https://calccdi.com.br/cdi/${ano}`,
+  temporalCoverage: `${resumo.inicio}/${resumo.fim}`,
+  creator: { "@type": "Organization", name: "Banco Central do Brasil" },
+  isAccessibleForFree: true,
+  license: "https://dadosabertos.bcb.gov.br/",
+};
+---
+
+<Base title={`CDI ${ano}: acumulado no ano e mês a mês`} description={descricao} schema={schema}>
+  <nav class="migalhas" aria-label="Você está em">
+    <a href="/">Início</a> › <a href="/historico/">Histórico do CDI</a> › {ano}
+  </nav>
+  <h1>CDI {ano}{emCurso && " (parcial)"}</h1>
+  <p class="lead">
+    {
+      emCurso
+        ? `De janeiro até ${formatarData(ultimoDia)}, o CDI acumulou ${pct(resumo.acumulado)}.`
+        : `Em ${ano}, o CDI acumulou ${pct(resumo.acumulado)} em ${resumo.diasUteis} dias úteis.`
+    }{" "}
+    Quem deixou R$ 10.000 aplicados a 100% do CDI {emCurso ? "desde o começo do ano" : "o ano inteiro"} teria{" "}
+    {brl(exemplo)} brutos.
+  </p>
+
+  <section class="indicadores" aria-label="Resumo do ano">
+    <div class="indicador">
+      <p class="rotulo">Acumulado {emCurso ? "até agora" : "no ano"}</p>
+      <p class="valor">{pct(resumo.acumulado)}</p>
+      <p class="nota">{resumo.diasUteis} dias úteis</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Taxa {emCurso ? "atual" : "no fim do ano"}</p>
+      <p class="valor">{pct(resumo.ultimaTaxaAnual)}</p>
+      <p class="nota">
+        {anterior && `${variacao >= 0 ? "+" : "−"}${pct(Math.abs(variacao))} vs. fim de ${anterior.chave}`}
+      </p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Mês de maior rendimento</p>
+      <p class="valor">{pct(maior.acumulado)}</p>
+      <p class="nota">{nomeMes(maior.chave)}</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Mês de menor rendimento</p>
+      <p class="valor">{pct(menor.acumulado)}</p>
+      <p class="nota">{nomeMes(menor.chave)}</p>
+    </div>
+  </section>
+
+  <h2>CDI mês a mês em {ano}</h2>
+  <GraficoBarras
+    titulo={`Gráfico de colunas do CDI acumulado em cada mês de ${ano}`}
+    pontos={mesesAno.map((m) => ({
+      rotulo: NOMES_MESES[Number(m.chave.slice(5)) - 1].slice(0, 3),
+      valor: m.acumulado,
+      dica: `${nomeMes(m.chave)}: ${pct(m.acumulado)}`,
+    }))}
+  />
+
+  <div class="tabela-rolagem" style="margin-top: 16px">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Mês</th>
+          <th scope="col">CDI no mês</th>
+          <th scope="col">Acumulado no ano</th>
+          <th scope="col">Equivalente ao ano</th>
+          <th scope="col">Dias úteis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          (() => {
+            let acc = 1;
+            return mesesAno.map((m) => {
+              acc *= 1 + m.acumulado;
+              return (
+                <tr>
+                  <td>{nomeMes(m.chave)}</td>
+                  <td>{pct(m.acumulado)}</td>
+                  <td>{pct(acc - 1)}</td>
+                  <td>{pct(m.taxaAnualMedia)}</td>
+                  <td>{m.diasUteis}</td>
+                </tr>
+              );
+            });
+          })()
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prosa">
+    <h2>O que esses números significam</h2>
+    <p>
+      O <strong>CDI no mês</strong> é o rendimento de uma aplicação a 100% do CDI do primeiro ao último dia útil do mês.
+      O <strong>acumulado no ano</strong> soma os meses de forma composta (juros sobre juros), e o
+      <strong>equivalente ao ano</strong> mostra qual seria a taxa anual se o ritmo daquele mês durasse 252 dias úteis.
+    </p>
+    <p>
+      Esses valores são brutos. Num CDB, o Imposto de Renda é descontado só no resgate, com alíquota entre 22,5% e 15%
+      conforme o prazo. Para um período específico, com impostos, use a <a href={`/?inicio=${resumo.inicio}&fim=${proximo ? proximo.inicio : ""}`}>calculadora</a>.
+    </p>
+  </div>
+
+  <nav aria-label="Outros anos">
+    <h2>Outros anos</h2>
+    <p>
+      {anterior && Number(anterior.chave) >= ANO_INICIAL_PAGINAS && <a href={`/cdi/${anterior.chave}/`}>← CDI {anterior.chave}</a>}
+      {anterior && proximo && " · "}
+      {proximo && <a href={`/cdi/${proximo.chave}/`}>CDI {proximo.chave} →</a>}
+    </p>
+    <ul class="anos">
+      {vizinhos.map((a) => <li><a href={`/cdi/${a.chave}/`} aria-current={a.chave === ano ? "page" : undefined}>{a.chave}</a></li>)}
+    </ul>
+  </nav>
+</Base>

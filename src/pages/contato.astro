@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { EMAIL_CONTATO } from "../lib/site";
+---
+
+<Base title="Contato" description="Fale com o CalcCDI: dúvidas, sugestões e correções." semAnuncios>
+  <article class="prosa">
+    <h1>Contato</h1>
+    <p class="lead">Dúvidas sobre o site, sugestões ou encontrou algum número errado? Queremos saber.</p>
+    <div class="cartao">
+      <p style="margin: 0">E-mail: <a href={`mailto:${EMAIL_CONTATO}`}><strong>{EMAIL_CONTATO}</strong></a></p>
+    </div>
+    <p>Respondemos em até alguns dias úteis. Ao relatar um problema no cálculo, ajuda muito mandar:</p>
+    <ul>
+      <li>o link da calculadora com os dados preenchidos (ele aparece na barra de endereço depois de calcular);</li>
+      <li>o valor que você esperava e de onde ele veio (extrato do banco, outra calculadora etc.).</li>
+    </ul>
+    <p class="pequeno">
+      Não damos recomendação de investimento individual nem temos acesso a contas em bancos ou corretoras.
+    </p>
+  </article>
+</Base>

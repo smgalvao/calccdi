@@ -1,0 +1,120 @@
+---
+import Base from "../layouts/Base.astro";
+import GraficoBarras from "../components/GraficoBarras.astro";
+import { ANO_INICIAL_PAGINAS, anos, doze, meses, nomeMes, taxaAnualAtual, ultimoDia } from "../lib/dados";
+import { formatarData, pct } from "../lib/calculo";
+
+const anosReal = anos.filter((a) => Number(a.chave) >= ANO_INICIAL_PAGINAS);
+const ultimos24Meses = meses.slice(-24).reverse();
+const anoAtual = anos[anos.length - 1].chave;
+const tabelaAnos = [...anos].reverse();
+---
+
+<Base
+  title="Histórico do CDI: taxa anual, mensal e acumulada desde 1986"
+  description={`Histórico completo do CDI com o acumulado de cada ano e de cada mês, a taxa de hoje (${pct(taxaAnualAtual)} ao ano) e o acumulado em 12 meses. Dados oficiais do Banco Central.`}
+>
+  <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a> › Histórico do CDI</nav>
+  <h1>Histórico do CDI</h1>
+  <p class="lead">
+    Quanto o CDI rendeu em cada ano e em cada mês, com a taxa diária oficial publicada pelo Banco Central. Última
+    atualização: {formatarData(ultimoDia)}.
+  </p>
+
+  <section class="indicadores" aria-label="Resumo">
+    <div class="indicador">
+      <p class="rotulo">CDI hoje (ao ano)</p>
+      <p class="valor">{pct(taxaAnualAtual)}</p>
+      <p class="nota">Taxa de {formatarData(ultimoDia)}</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em 12 meses</p>
+      <p class="valor">{pct(doze.acumulado)}</p>
+      <p class="nota">{formatarData(doze.inicio)} a {formatarData(doze.fim)}</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em {anoAtual}</p>
+      <p class="valor">{pct(anos[anos.length - 1].acumulado)}</p>
+      <p class="nota">Até {formatarData(ultimoDia)}</p>
+    </div>
+  </section>
+
+  <h2>CDI acumulado por ano desde {ANO_INICIAL_PAGINAS}</h2>
+  <GraficoBarras
+    titulo={`Gráfico de colunas do CDI acumulado em cada ano, de ${ANO_INICIAL_PAGINAS} a ${anoAtual}`}
+    pontos={anosReal.map((a) => ({
+      rotulo: a.chave.slice(2),
+      valor: a.acumulado,
+      dica: `${a.chave}: ${pct(a.acumulado)}${a.chave === anoAtual ? " (parcial)" : ""}`,
+      href: `/cdi/${a.chave}/`,
+    }))}
+  />
+  <p class="pequeno">
+    Passe o mouse ou toque numa coluna para ver o valor; clique para abrir o ano mês a mês. {anoAtual} ainda está em curso.
+  </p>
+
+  <h2>CDI dos últimos 24 meses</h2>
+  <div class="tabela-rolagem">
+    <table>
+      <thead>
+        <tr><th scope="col">Mês</th><th scope="col">Acumulado no mês</th><th scope="col">Equivalente ao ano</th><th scope="col">Dias úteis</th></tr>
+      </thead>
+      <tbody>
+        {
+          ultimos24Meses.map((m) => (
+            <tr>
+              <td>
+                <a href={`/cdi/${m.chave.slice(0, 4)}/`}>{nomeMes(m.chave)} de {m.chave.slice(0, 4)}</a>
+              </td>
+              <td>{pct(m.acumulado)}</td>
+              <td>{pct(m.taxaAnualMedia)}</td>
+              <td>{m.diasUteis}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>CDI ano a ano</h2>
+  <div class="tabela-rolagem">
+    <table>
+      <thead>
+        <tr><th scope="col">Ano</th><th scope="col">Acumulado no ano</th><th scope="col">Taxa no fim do ano</th><th scope="col">Dias úteis</th></tr>
+      </thead>
+      <tbody>
+        {
+          tabelaAnos.map((a) => (
+            <tr>
+              <td>
+                {Number(a.chave) >= ANO_INICIAL_PAGINAS ? <a href={`/cdi/${a.chave}/`}>{a.chave}</a> : a.chave}
+                {a.chave === anoAtual && " (parcial)"}
+              </td>
+              <td>{pct(a.acumulado)}</td>
+              <td>{pct(a.ultimaTaxaAnual)}</td>
+              <td>{a.diasUteis}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prosa">
+    <h2>Como ler esta tabela</h2>
+    <p>
+      O <strong>acumulado no ano</strong> é o quanto R$ 100 aplicados a 100% do CDI no primeiro dia útil do ano teriam
+      rendido até o último dia útil, antes de impostos. A <strong>taxa no fim do ano</strong> é o CDI anualizado do
+      último dia útil (base 252 dias úteis), o número que costuma aparecer no noticiário como "o CDI está em x% ao ano".
+    </p>
+    <p>
+      Antes do Plano Real (julho de 1994) a inflação era altíssima e o CDI chegava a dezenas de pontos percentuais
+      por mês, por isso os valores de 1986 a 1994 são muito maiores e não são comparáveis com os atuais. As
+      páginas detalhadas começam em {ANO_INICIAL_PAGINAS}, o primeiro ano completo com o real.
+    </p>
+    <p>
+      Fonte: Banco Central do Brasil, SGS, série 12 (taxa DI diária). Para calcular o rendimento entre duas datas
+      quaisquer, use a <a href="/">calculadora</a>.
+    </p>
+  </div>
+</Base>

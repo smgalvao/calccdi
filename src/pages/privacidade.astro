@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import { DATA_POLITICAS, EMAIL_CONTATO } from "../lib/site";
+import { formatarData } from "../lib/calculo";
+---
+
+<Base
+  title="Política de Privacidade"
+  description="Como o CalcCDI trata dados pessoais, cookies, publicidade do Google AdSense e estatísticas do Google Analytics, conforme a LGPD."
+  semAnuncios
+>
+  <article class="prosa">
+    <h1>Política de Privacidade</h1>
+    <p class="pequeno">Última atualização: {formatarData(DATA_POLITICAS)}</p>
+
+    <p>
+      Esta política explica como o CalcCDI (calccdi.com.br) trata dados pessoais, em conformidade com a Lei Geral de
+      Proteção de Dados (Lei 13.709/2018, LGPD). Dúvidas e pedidos sobre seus dados podem ser enviados para
+      <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>.
+    </p>
+
+    <h2>1. O que a calculadora faz com os seus números</h2>
+    <p>
+      Os valores e datas que você digita na calculadora são processados <strong>apenas no seu navegador</strong>. Eles
+      não são enviados nem armazenados pelo CalcCDI. Depois do cálculo, eles aparecem no endereço da página (para você
+      poder salvar ou compartilhar o link), e só saem do seu aparelho se você mesmo compartilhar esse link.
+    </p>
+
+    <h2>2. Dados coletados automaticamente</h2>
+    <p>Ao visitar o site, alguns dados técnicos podem ser coletados:</p>
+    <ul>
+      <li>
+        <strong>Registros do servidor</strong> (endereço IP, data e hora, página acessada, navegador), mantidos pela
+        empresa de hospedagem por segurança e para cumprir o Marco Civil da Internet (Lei 12.965/2014).
+      </li>
+      <li>
+        <strong>Estatísticas de uso</strong> pelo Google Analytics: páginas visitadas, tempo na página, tipo de aparelho
+        e localização aproximada. Usamos esses dados de forma agregada para melhorar o conteúdo.
+      </li>
+      <li>
+        <strong>Publicidade</strong> pelo Google AdSense, descrita abaixo.
+      </li>
+    </ul>
+
+    <h2>3. Cookies e publicidade</h2>
+    <p>
+      O CalcCDI é gratuito e se mantém com anúncios exibidos pelo Google AdSense. O Google e seus parceiros podem usar
+      cookies e identificadores semelhantes para exibir anúncios com base em visitas anteriores a este e a outros sites,
+      medir o desempenho dos anúncios e evitar fraudes.
+    </p>
+    <ul>
+      <li>
+        Saiba como o Google usa esses dados em
+        <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Como o Google usa informações de
+        sites ou apps que usam nossos serviços</a>.
+      </li>
+      <li>
+        Você pode desativar a publicidade personalizada em
+        <a href="https://adssettings.google.com" rel="noopener">Minha Central de Anúncios</a> e saber mais sobre
+        fornecedores terceiros em <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>.
+      </li>
+      <li>
+        Você também pode bloquear ou apagar cookies nas configurações do seu navegador. O site continua funcionando
+        normalmente sem eles.
+      </li>
+    </ul>
+    <p>
+      Quando exigido pela legislação da sua região, um aviso de consentimento é exibido antes que cookies de publicidade
+      ou de estatística sejam usados, e você pode mudar sua escolha a qualquer momento pelo mesmo aviso.
+    </p>
+
+    <h2>4. Bases legais e finalidades</h2>
+    <ul>
+      <li><strong>Funcionamento e segurança do site</strong>: legítimo interesse e cumprimento de obrigação legal.</li>
+      <li><strong>Estatísticas de uso</strong>: legítimo interesse ou consentimento, conforme a região.</li>
+      <li><strong>Publicidade personalizada</strong>: consentimento, quando exigido, ou legítimo interesse.</li>
+      <li><strong>Resposta a mensagens</strong>: execução do seu pedido, quando você nos escreve por e-mail.</li>
+    </ul>
+
+    <h2>5. Compartilhamento</h2>
+    <p>
+      Não vendemos dados pessoais. Os dados técnicos são tratados pelos fornecedores necessários para o site funcionar:
+      a empresa de hospedagem e o Google (Analytics e AdSense), que podem processar dados fora do Brasil conforme suas
+      próprias políticas.
+    </p>
+
+    <h2>6. Seus direitos</h2>
+    <p>
+      Pela LGPD, você pode pedir confirmação da existência de tratamento, acesso, correção, anonimização, eliminação,
+      portabilidade, informação sobre compartilhamento e revogação do consentimento. Como o CalcCDI não mantém cadastro
+      de usuários, a maior parte desses dados está com o Google; para eles, use as ferramentas indicadas acima. Para
+      qualquer pedido, escreva para <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>.
+    </p>
+
+    <h2>7. Crianças</h2>
+    <p>O site não é direcionado a menores de 18 anos e não coleta intencionalmente dados de crianças.</p>
+
+    <h2>8. Alterações</h2>
+    <p>
+      Esta política pode ser atualizada. A data no topo da página indica a última revisão.
+    </p>
+  </article>
+</Base>

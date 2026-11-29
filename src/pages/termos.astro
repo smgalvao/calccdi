@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { DATA_POLITICAS, EMAIL_CONTATO } from "../lib/site";
+import { formatarData } from "../lib/calculo";
+---
+
+<Base title="Termos de Uso" description="Condições de uso do CalcCDI, limites de responsabilidade e origem dos dados." semAnuncios>
+  <article class="prosa">
+    <h1>Termos de Uso</h1>
+    <p class="pequeno">Última atualização: {formatarData(DATA_POLITICAS)}</p>
+
+    <h2>1. O serviço</h2>
+    <p>
+      O CalcCDI (calccdi.com.br) oferece gratuitamente uma calculadora de rendimento atrelado ao CDI, o histórico da taxa
+      e conteúdo educativo sobre renda fixa. Ao usar o site, você concorda com estes termos.
+    </p>
+
+    <h2>2. Caráter informativo</h2>
+    <p>
+      Os resultados são <strong>estimativas</strong> feitas a partir de dados públicos e das regras tributárias gerais.
+      Produtos financeiros podem ter regras próprias (arredondamentos, carência, taxas, tributação diferenciada) que
+      não estão refletidas aqui. O CalcCDI não é instituição financeira, não intermedeia investimentos e
+      <strong>não faz recomendação de investimento</strong>. Decisões financeiras são de sua responsabilidade; confirme
+      os valores com a sua instituição.
+    </p>
+
+    <h2>3. Dados</h2>
+    <p>
+      As taxas do CDI vêm do Sistema Gerenciador de Séries Temporais do Banco Central do Brasil (série 12). Nos
+      esforçamos para mantê-las corretas e atualizadas, mas podem ocorrer atrasos ou falhas na fonte ou na atualização.
+    </p>
+
+    <h2>4. Responsabilidade</h2>
+    <p>
+      O site é oferecido "no estado em que se encontra". Na extensão permitida pela lei, o CalcCDI não se
+      responsabiliza por perdas decorrentes do uso das informações, de indisponibilidade do site ou de erros nos
+      dados.
+    </p>
+
+    <h2>5. Conteúdo</h2>
+    <p>
+      Os textos e o código do site são protegidos por direitos autorais. Você pode citar e compartilhar links
+      livremente; a reprodução integral do conteúdo exige autorização. Os dados do Banco Central são públicos.
+    </p>
+
+    <h2>6. Publicidade e links</h2>
+    <p>
+      O site exibe anúncios de terceiros e pode conter links para outros sites. Não controlamos nem endossamos o
+      conteúdo desses anúncios ou sites.
+    </p>
+
+    <h2>7. Privacidade</h2>
+    <p>O tratamento de dados pessoais está descrito na <a href="/privacidade/">Política de Privacidade</a>.</p>
+
+    <h2>8. Contato e foro</h2>
+    <p>
+      Dúvidas sobre estes termos: <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>. Estes termos são regidos
+      pelas leis brasileiras.
+    </p>
+  </article>
+</Base>

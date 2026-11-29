@@ -1,0 +1,69 @@
+name: Atualizar dados e publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Horários em UTC. O BCB publica o CDI do dia útil anterior pela manhã;
+    # rodamos de manhã e à noite (horário de Brasília) para pegar atrasos.
+    - cron: "23 12 * * 1-5"
+    - cron: "41 22 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Buscar CDI novo no Banco Central
+        if: github.event_name != 'push'
+        run: npm run update-data
+
+      - name: Testar
+        run: npm test
+
+      - name: Salvar dados novos
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- src/data/cdi.json; then
+            echo "Sem dados novos."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/cdi.json
+            git commit -m "dados: CDI atualizado até $(node -p "require('./src/data/cdi.json').atualizadoEm")"
+            git push origin main
+          fi
+
+      - name: Gerar site
+        env:
+          PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
+          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+        run: npm run build
+
+      - name: Publicar no branch deploy
+        run: |
+          cd dist
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "site gerado a partir de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deploy

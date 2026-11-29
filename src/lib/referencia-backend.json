@@ -1,0 +1,79 @@
+[
+ {
+  "inicio": "2024-01-02",
+  "fim": "2025-01-02",
+  "percentual": 100,
+  "spread": 0,
+  "valor": 1000,
+  "fator_correcao": 1.10875983,
+  "dias_uteis": 253,
+  "valor_corrigido": 1108.76,
+  "valor_correcao": 108.76
+ },
+ {
+  "inicio": "2023-03-15",
+  "fim": "2024-06-10",
+  "percentual": 110,
+  "spread": 0,
+  "valor": 25000,
+  "fator_correcao": 1.1692361,
+  "dias_uteis": 308,
+  "valor_corrigido": 29230.9,
+  "valor_correcao": 4230.9
+ },
+ {
+  "inicio": "2020-01-02",
+  "fim": "2026-11-27",
+  "percentual": 100,
+  "spread": 1.5,
+  "valor": 10000,
+  "fator_correcao": 2.1565488,
+  "dias_uteis": 1732,
+  "valor_corrigido": 21565.49,
+  "valor_correcao": 11565.49
+ },
+ {
+  "inicio": "2025-06-10",
+  "fim": "2025-06-20",
+  "percentual": 100,
+  "spread": 0,
+  "valor": 1000,
+  "fator_correcao": 1.00380481,
+  "dias_uteis": 7,
+  "valor_corrigido": 1003.8,
+  "valor_correcao": 3.8
+ },
+ {
+  "inicio": "2010-05-05",
+  "fim": "2015-08-17",
+  "percentual": 95,
+  "spread": 0,
+  "valor": 5432.1,
+  "fator_correcao": 1.62457335,
+  "dias_uteis": 1331,
+  "valor_corrigido": 8824.84,
+  "valor_correcao": 3392.74
+ },
+ {
+  "inicio": "2001-01-02",
+  "fim": "2001-12-31",
+  "percentual": 120,
+  "spread": 2,
+  "valor": 100,
+  "fator_correcao": 1.23375434,
+  "dias_uteis": 249,
+  "valor_corrigido": 123.38,
+  "valor_correcao": 23.38
+ },
+ {
+  "inicio": "2026-01-02",
+  "fim": "2026-11-27",
+  "percentual": 100,
+  "spread": 0,
+  "valor": 1000,
+  "fator_correcao": 1.1265935,
+  "dias_uteis": 225,
+  "valor_corrigido": 1126.59,
+  "valor_correcao": 126.59
+ }
+]

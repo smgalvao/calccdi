@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const paginas = Object.values(
+  import.meta.glob<{ frontmatter: { titulo: string; descricao: string; publicado: string }; url: string }>("./*.md", {
+    eager: true,
+  }),
+);
+const ordem = [
+  "/artigos/o-que-e-cdi/",
+  "/artigos/como-calcular-rendimento-cdi/",
+  "/artigos/imposto-de-renda-renda-fixa/",
+  "/artigos/cdb-110-do-cdi-vale-a-pena/",
+  "/artigos/cdi-selic-poupanca/",
+];
+paginas.sort((a, b) => ordem.indexOf(a.url) - ordem.indexOf(b.url));
+---
+
+<Base
+  title="Artigos sobre CDI e renda fixa"
+  description="Guias práticos sobre CDI, Selic, poupança, CDB, LCI, LCA, Imposto de Renda e como calcular o rendimento dos seus investimentos."
+>
+  <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a> › Artigos</nav>
+  <h1>Artigos</h1>
+  <p class="lead">Guias curtos e diretos para entender o CDI e fazer escolhas melhores na renda fixa.</p>
+  <ul class="lista-cartoes">
+    {
+      paginas.map((p) => (
+        <li>
+          <a href={p.url}>
+            <div class="cartao">
+              <h3>{p.frontmatter.titulo}</h3>
+              <p>{p.frontmatter.descricao}</p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

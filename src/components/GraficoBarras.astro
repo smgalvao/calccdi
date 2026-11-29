@@ -1,0 +1,115 @@
+---
+// Gráfico de colunas em SVG, gerado no build. Uma série só: sem legenda, o título nomeia.
+interface Ponto {
+  rotulo: string; // texto do eixo x
+  valor: number; // fração (0.1088 = 10,88%)
+  dica: string; // texto do tooltip
+  href?: string;
+}
+interface Props {
+  pontos: Ponto[];
+  titulo: string;
+  /** Mostra rótulo do eixo x a cada N pontos */
+  passoRotulo?: number;
+}
+
+const { pontos, titulo, passoRotulo = 1 } = Astro.props;
+const L = 760;
+const A = 300;
+const m = { topo: 12, dir: 8, base: 26, esq: 40 };
+const larguraUtil = L - m.esq - m.dir;
+const alturaUtil = A - m.topo - m.base;
+const max = Math.max(...pontos.map((p) => p.valor));
+const passoGrade = max > 0.4 ? 0.1 : max > 0.2 ? 0.05 : max > 0.08 ? 0.02 : 0.01;
+const topoEscala = Math.ceil(max / passoGrade) * passoGrade;
+const y = (v: number) => m.topo + alturaUtil * (1 - v / topoEscala);
+const faixa = larguraUtil / pontos.length;
+const larguraBarra = Math.min(24, Math.max(3, faixa - 2));
+const grades: number[] = [];
+for (let v = 0; v <= topoEscala + 1e-9; v += passoGrade) grades.push(v);
+const fmt = (v: number) => `${Math.round(v * 100)}%`;
+const raio = Math.min(4, larguraBarra / 2);
+// Coluna com topo arredondado (4px) e base reta.
+const coluna = (x: number, topo: number, w: number) => {
+  const base = y(0);
+  const h = base - topo;
+  const r = Math.min(raio, h);
+  return `M${x},${base} V${topo + r} Q${x},${topo} ${x + r},${topo} H${x + w - r} Q${x + w},${topo} ${x + w},${topo + r} V${base} Z`;
+};
+---
+
+<figure class="grafico" data-grafico>
+  <div class="grafico-rolagem">
+  <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-label={titulo}>
+    {
+      grades.map((v) => (
+        <g>
+          <line class="grade" x1={m.esq} x2={L - m.dir} y1={y(v)} y2={y(v)} />
+          <text class="eixo-texto" x={m.esq - 6} y={y(v) + 4} text-anchor="end">
+            {fmt(v)}
+          </text>
+        </g>
+      ))
+    }
+    {
+      pontos.map((p, i) => {
+        const cx = m.esq + faixa * i + faixa / 2;
+        const x = cx - larguraBarra / 2;
+        return (
+          <g>
+            <rect
+              class="alvo"
+              x={m.esq + faixa * i}
+              y={m.topo}
+              width={faixa}
+              height={alturaUtil}
+              tabindex="0"
+              data-dica={p.dica}
+              data-href={p.href}
+              aria-label={p.dica}
+            />
+            <path class="barra" d={coluna(x, y(p.valor), larguraBarra)} />
+            {i % passoRotulo === 0 && (
+              <text class="eixo-texto" x={cx} y={A - 8} text-anchor="middle">
+                {p.rotulo}
+              </text>
+            )}
+          </g>
+        );
+      })
+    }
+  </svg>
+  </div>
+  <div class="dica" role="tooltip" data-dica-caixa></div>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-grafico]")) {
+    const caixa = fig.querySelector<HTMLElement>("[data-dica-caixa]")!;
+    const mostrar = (alvo: SVGRectElement) => {
+      const r = alvo.getBoundingClientRect();
+      const f = fig.getBoundingClientRect();
+      caixa.textContent = alvo.dataset.dica ?? "";
+      const meio = r.left + r.width / 2 - f.left;
+      caixa.style.left = `${Math.min(Math.max(meio, 80), f.width - 80)}px`;
+      caixa.style.top = `${r.top - f.top + 16}px`;
+      caixa.classList.add("visivel");
+    };
+    const esconder = () => caixa.classList.remove("visivel");
+    // No celular o gráfico rola: começa mostrando os períodos mais recentes.
+    const rolagem = fig.querySelector<HTMLElement>(".grafico-rolagem");
+    if (rolagem) rolagem.scrollLeft = rolagem.scrollWidth;
+    for (const alvo of fig.querySelectorAll<SVGRectElement>(".alvo")) {
+      alvo.addEventListener("pointerenter", () => mostrar(alvo));
+      alvo.addEventListener("focus", () => mostrar(alvo));
+      alvo.addEventListener("pointerleave", esconder);
+      alvo.addEventListener("blur", esconder);
+      alvo.addEventListener("click", () => {
+        if (alvo.dataset.href) window.location.href = alvo.dataset.href;
+      });
+      alvo.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && alvo.dataset.href) window.location.href = alvo.dataset.href;
+      });
+    }
+  }
+</script>

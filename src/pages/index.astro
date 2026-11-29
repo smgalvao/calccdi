@@ -1,0 +1,114 @@
+---
+import Base from "../layouts/Base.astro";
+import Calculadora from "../components/Calculadora.tsx";
+import { anos, doze, taxaAnualAtual, ultimoDia } from "../lib/dados";
+import { formatarData, pct } from "../lib/calculo";
+
+const anoAtual = anos[anos.length - 1];
+const anoPassado = anos[anos.length - 2];
+const [a, m, d] = ultimoDia.split("-");
+const inicioPadrao = `${Number(a) - 1}-${m}-${d}`;
+
+const perguntas = [
+  {
+    p: "Como a calculadora chega no valor?",
+    r: `Ela multiplica, dia a dia, o fator (1 + CDI do dia × percentual contratado) de cada dia útil entre a aplicação e o resgate, usando a taxa oficial publicada pelo Banco Central. O dia da aplicação rende; o dia do resgate não. Veja a fórmula completa em "Como calcular o rendimento do CDI".`,
+  },
+  {
+    p: "Por que o valor líquido é menor que o bruto?",
+    r: "Em CDB, RDB e LC há Imposto de Renda sobre o rendimento, com alíquota regressiva: 22,5% até 180 dias, 20% até 360 dias, 17,5% até 720 dias e 15% acima disso. Resgates com menos de 30 dias também pagam IOF, que começa em 96% do rendimento e cai até zero no 30º dia.",
+  },
+  {
+    p: "Serve para LCI, LCA e poupança?",
+    r: "Para LCI, LCA, CRI e CRA atrelados ao CDI, sim: esses títulos são isentos de IR para pessoa física, então use o valor bruto. A poupança não segue o CDI (ela rende 70% da Selic mais TR quando a Selic está até 8,5% ao ano, ou 0,5% ao mês mais TR acima disso).",
+  },
+  {
+    p: "De onde vêm os dados?",
+    r: `Da série 12 do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central, que publica a taxa DI diária desde 1986. O site atualiza os dados todo dia útil; o último CDI disponível é de ${formatarData(ultimoDia)}.`,
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "CalcCDI — Calculadora de rendimento do CDI",
+    url: "https://calccdi.com.br/",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    inLanguage: "pt-BR",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: perguntas.map((q) => ({
+      "@type": "Question",
+      name: q.p,
+      acceptedAnswer: { "@type": "Answer", text: q.r },
+    })),
+  },
+];
+---
+
+<Base
+  title="Calculadora CDI: quanto rende seu investimento | CalcCDI"
+  description="Calcule quanto rendeu um investimento atrelado ao CDI entre duas datas, com IR e IOF, usando a taxa oficial do Banco Central. Grátis e atualizado todo dia útil."
+  schema={schema}
+>
+  <h1>Calculadora de rendimento do CDI</h1>
+  <p class="lead">
+    Descubra quanto rendeu um CDB, LCI, LCA ou qualquer aplicação pós-fixada entre duas datas, com o valor bruto e o
+    líquido de IR e IOF.
+  </p>
+
+  <Calculadora client:load ultimoDia={ultimoDia} inicioPadrao={inicioPadrao} />
+
+  <section class="indicadores" aria-label="CDI em números">
+    <div class="indicador">
+      <p class="rotulo">CDI hoje (ao ano)</p>
+      <p class="valor">{pct(taxaAnualAtual)}</p>
+      <p class="nota">Taxa de {formatarData(ultimoDia)}</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em 12 meses</p>
+      <p class="valor">{pct(doze.acumulado)}</p>
+      <p class="nota">Até {formatarData(doze.fim)}</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em {anoAtual.chave}</p>
+      <p class="valor">{pct(anoAtual.acumulado)}</p>
+      <p class="nota">{anoAtual.diasUteis} dias úteis</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em {anoPassado.chave}</p>
+      <p class="valor">{pct(anoPassado.acumulado)}</p>
+      <p class="nota"><a href={`/cdi/${anoPassado.chave}/`}>Ver mês a mês</a></p>
+    </div>
+  </section>
+
+  <div class="prosa">
+    <h2>O que é o CDI e por que ele importa</h2>
+    <p>
+      O CDI (Certificado de Depósito Interbancário) é a taxa média dos empréstimos de um dia entre bancos. Na prática,
+      ela anda colada na Selic e serve de referência para a maior parte da renda fixa brasileira: quando um CDB promete
+      "110% do CDI", ele vai render 110% dessa taxa em cada dia útil.
+    </p>
+    <p>
+      Como o CDI muda com o tempo, não dá para calcular o rendimento com uma taxa só. Esta calculadora usa a taxa
+      publicada para cada dia do período, exatamente como os bancos fazem. Para entender o passo a passo, leia
+      <a href="/artigos/como-calcular-rendimento-cdi/">como calcular o rendimento do CDI</a>, ou veja o
+      <a href="/historico/">histórico completo do CDI desde 1986</a>.
+    </p>
+
+    <h2>Perguntas frequentes</h2>
+    {
+      perguntas.map((q) => (
+        <>
+          <h3>{q.p}</h3>
+          <p>{q.r}</p>
+        </>
+      ))
+    }
+  </div>
+</Base>
