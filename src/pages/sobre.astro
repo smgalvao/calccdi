@@ -20,12 +20,13 @@ import { AUTOR, EMAIL_CONTATO } from "../lib/site";
         <>
           <h2>Quem faz</h2>
           <p>
-            O CalcCDI é feito por <strong>{AUTOR.nome}</strong>. {AUTOR.bio}
+            O CalcCDI é feito por <strong>{AUTOR.nome}</strong>.</p>
+          <p>{AUTOR.bio}
             {AUTOR.linkedin && (
               <>
                 {" "}
                 <a href={AUTOR.linkedin} rel="me noopener">
-                  LinkedIn
+                  Perfil no LinkedIn
                 </a>
                 .
               </>

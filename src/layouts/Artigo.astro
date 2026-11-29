@@ -1,6 +1,7 @@
 ---
 import Base from "./Base.astro";
 import { formatarData } from "../lib/calculo";
+import { AUTOR } from "../lib/site";
 
 const { frontmatter } = Astro.props as {
   frontmatter: { titulo: string; descricao: string; publicado: string; atualizado?: string };
@@ -15,7 +16,13 @@ const schema = {
   dateModified: frontmatter.atualizado ?? frontmatter.publicado,
   inLanguage: "pt-BR",
   mainEntityOfPage: url,
-  author: { "@type": "Organization", name: "CalcCDI", url: "https://calccdi.com.br/sobre" },
+  author: {
+    "@type": "Person",
+    name: AUTOR.nome,
+    jobTitle: "Executivo de Tesouraria e Mercado de Capitais",
+    url: "https://calccdi.com.br/sobre/",
+    sameAs: [AUTOR.linkedin],
+  },
   publisher: { "@type": "Organization", name: "CalcCDI", url: "https://calccdi.com.br/" },
 };
 ---
@@ -27,7 +34,7 @@ const schema = {
   <article class="prosa">
     <h1>{frontmatter.titulo}</h1>
     <p class="pequeno">
-      Por <a href="/sobre/">CalcCDI</a> · Atualizado em {formatarData(frontmatter.atualizado ?? frontmatter.publicado)}
+      Por <a href="/sobre/">{AUTOR.nome}</a> · Atualizado em {formatarData(frontmatter.atualizado ?? frontmatter.publicado)}
     </p>
     <slot />
     <aside class="cartao" style="margin-top: 32px">
