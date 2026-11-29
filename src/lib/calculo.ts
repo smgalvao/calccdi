@@ -43,6 +43,12 @@ export const arred = (x: number, casas: number) => {
   return Math.round((x + Number.EPSILON * Math.sign(x)) * f) / f;
 };
 
+/** Trunca em `casas` decimais (convenção da B3 para o valor corrigido). */
+export const truncar = (x: number, casas: number) => {
+  const f = 10 ** casas;
+  return Math.trunc(x * f + 1e-7 * Math.sign(x)) / f;
+};
+
 const DIA_MS = 86_400_000;
 export const diasEntre = (a: string, b: string) =>
   Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DIA_MS);
@@ -143,7 +149,8 @@ export function calcular(serie: SerieCDI, e: Entrada): Resultado {
 
   const diasCorridos = diasEntre(e.inicio, e.fim);
   const cdi100 = fatorCDI(serie, e.inicio, e.fim).fator;
-  const valorBruto = arred(e.valor * fator, 2);
+  // A B3 trunca o valor corrigido em centavos (ex.: 1.150,45507 -> 1.150,45).
+  const valorBruto = truncar(e.valor * arred(fator, 8), 2);
   const rendimentoBruto = arred(valorBruto - e.valor, 2);
   const aIOF = aliquotaIOF(diasCorridos);
   const iof = arred(Math.max(0, rendimentoBruto) * aIOF, 2);

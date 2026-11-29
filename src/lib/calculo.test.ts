@@ -41,8 +41,9 @@ describe("compatibilidade com o backend original (Python)", () => {
       });
       expect(res.diasUteis).toBe(r.dias_uteis);
       expect(res.fator).toBeCloseTo(r.fator_correcao, 8);
-      expect(res.valorBruto).toBeCloseTo(r.valor_corrigido, 2);
-      expect(res.rendimentoBruto).toBeCloseTo(r.valor_correcao, 2);
+      // O backend Python arredondava o valor; o site trunca como a B3 (diferença máxima de 1 centavo).
+      expect(Math.abs(res.valorBruto - r.valor_corrigido)).toBeLessThanOrEqual(0.0100001);
+      expect(res.valorBruto).toBe(Math.trunc(r.valor * r.fator_correcao * 100 + 1e-7) / 100);
     });
   }
 });
@@ -150,5 +151,16 @@ describe("taxas equivalentes", () => {
   it("taxa anual equivalente de um ano cheio é próxima da do período", () => {
     const r = calcular(serie, { ...base, percentualCDI: 100 });
     expect(r.taxaAnualEquivalente).toBeCloseTo(r.fator ** (252 / 253) - 1, 10);
+  });
+});
+
+describe("igual à calculadora da B3", () => {
+  // Consulta feita em 29/11/2026 na calculadora DI da B3: 26/11/2025 a 29/11/2026, 105%, R$ 1.000,00
+  // -> fator 1,15045507, taxa 15,05%, valor calculado 1.150,45.
+  it("26/11/2025 a 29/11/2026, 105% do CDI", () => {
+    const r = calcular(serie, { inicio: "2025-11-26", fim: "2026-11-29", percentualCDI: 105, spread: 0, valor: 1000 });
+    expect(r.fator).toBe(1.15045507);
+    expect(r.valorBruto).toBe(1150.45);
+    expect(Math.round(r.rentabilidadeBruta * 10000) / 100).toBe(15.05);
   });
 });

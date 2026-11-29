@@ -33,7 +33,7 @@ O fator acumulado é o produto dos fatores de cada dia útil entre a aplicação
 
 O dia da aplicação conta e o dia do resgate não, porque o dinheiro rende "de um dia para o outro". O valor bruto no resgate é:
 
-<pre class="formula">valor bruto = valor aplicado × fator acumulado</pre>
+<pre class="formula">valor bruto = valor aplicado × fator acumulado (truncado nos centavos)</pre>
 
 ## 4. Títulos "CDI + x%"
 
@@ -62,9 +62,9 @@ R$ 1.000 aplicados a 100% do CDI de 2 de janeiro de 2024 a 2 de janeiro de 2025:
 
 - Foram **253 dias úteis** com CDI no período.
 - O fator acumulado foi **1,10875983**, ou seja, 10,88% de rendimento bruto.
-- Valor bruto: R$ 1.000 × 1,10875983 = **R$ 1.108,76**.
-- Prazo de 366 dias corridos: IR de 17,5% sobre R$ 108,76 = R$ 19,03.
-- Valor líquido: **R$ 1.089,73**.
+- Valor bruto: R$ 1.000 × 1,10875983 = R$ 1.108,75983, que fica **R$ 1.108,75** (como na calculadora da B3, o valor é truncado nos centavos, sem arredondar).
+- Prazo de 366 dias corridos: IR de 17,5% sobre R$ 108,75 = R$ 19,03.
+- Valor líquido: **R$ 1.089,72**.
 
 Você pode conferir esse resultado na [calculadora](/?valor=1.000,00&inicio=2024-01-02&fim=2025-01-02&cdi=100&spread=0).
 
