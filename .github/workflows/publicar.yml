@@ -5,10 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Horários em UTC. O BCB publica o CDI do dia útil anterior pela manhã;
-    # rodamos de manhã e à noite (horário de Brasília) para pegar atrasos.
-    - cron: "23 12 * * 1-5"
-    - cron: "41 22 * * 1-5"
+    # Horários em UTC (Brasília = UTC-3), todos os dias. A B3 divulga o CDI do dia
+    # por volta das 20h; o Banco Central publica depois. Rodar também no fim de
+    # semana garante que o CDI de sexta entre antes de segunda.
+    - cron: "17 0 * * *"
+    - cron: "47 2 * * *"
+    - cron: "23 12 * * *"
+    - cron: "41 22 * * *"
 
 permissions:
   contents: write

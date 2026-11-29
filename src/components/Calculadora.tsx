@@ -177,10 +177,12 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
               <table>
                 <tbody>
                   <tr>
-                    <td>CDI no período (100% do CDI)</td>
-                    <td>
-                      {pct(resultado.cdiPeriodo)} ({pct(resultado.cdiAnualEquivalente)} a.a.)
-                    </td>
+                    <td>CDI acumulado no período (referência: 100% do CDI)</td>
+                    <td>{pct(resultado.cdiPeriodo)}</td>
+                  </tr>
+                  <tr>
+                    <td>CDI médio no período, ao ano</td>
+                    <td>{pct(resultado.cdiAnualEquivalente)} a.a.</td>
                   </tr>
                   <tr>
                     <td>Dias úteis com CDI no período</td>
