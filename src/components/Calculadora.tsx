@@ -23,6 +23,54 @@ const lerNumero = (texto: string) => {
 const numero = (x: number, casas = 2) =>
   x.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
 
+// Formatos para colar em planilhas (pt-BR): sem "R$" e sem separador de milhar.
+const paraPlanilha = (x: number, casas: number) => x.toFixed(casas).replace(".", ",");
+const pctPlanilha = (fracao: number, casas = 2) => `${paraPlanilha(fracao * 100, casas)}%`;
+
+async function copiarTexto(texto: string) {
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    const t = document.createElement("textarea");
+    t.value = texto;
+    t.style.position = "fixed";
+    t.style.opacity = "0";
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+  }
+}
+
+function Copiar({ texto, rotulo }: { texto: string; rotulo: string }) {
+  const [copiado, setCopiado] = useState(false);
+  return (
+    <button
+      type="button"
+      className={`copiar${copiado ? " copiado" : ""}`}
+      aria-label={`Copiar ${rotulo}: ${texto}`}
+      title={copiado ? "Copiado!" : `Copiar ${rotulo}`}
+      onClick={async () => {
+        await copiarTexto(texto);
+        setCopiado(true);
+        setTimeout(() => setCopiado(false), 1500);
+      }}
+    >
+      {copiado ? (
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
+          <path d="M15.5 5.5v-.5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
+        </svg>
+      )}
+      <span className="copiar-aviso" aria-hidden="true">{copiado ? "Copiado!" : ""}</span>
+    </button>
+  );
+}
+
 let cacheSerie: Promise<SerieCDI> | null = null;
 const carregarSerie = () =>
   (cacheSerie ??= fetch("/dados/cdi.json")
@@ -136,12 +184,18 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
             <div className="resultado-destaque">
               <div className="indicador">
                 <p className="rotulo">Valor bruto no resgate</p>
-                <p className="valor">{brl(resultado.valorBruto)}</p>
+                <p className="valor">
+                  {brl(resultado.valorBruto)}
+                  <Copiar rotulo="valor bruto" texto={paraPlanilha(resultado.valorBruto, 2)} />
+                </p>
                 <p className="nota">Rendimento de {brl(resultado.rendimentoBruto)} ({pct(resultado.rentabilidadeBruta)})</p>
               </div>
               <div className="indicador">
                 <p className="rotulo">Valor líquido (após IR e IOF)</p>
-                <p className="valor">{brl(resultado.valorLiquido)}</p>
+                <p className="valor">
+                  {brl(resultado.valorLiquido)}
+                  <Copiar rotulo="valor líquido" texto={paraPlanilha(resultado.valorLiquido, 2)} />
+                </p>
                 <p className="nota">
                   Rendimento de {brl(resultado.rendimentoLiquido)} ({pct(resultado.rentabilidadeLiquida)})
                 </p>
@@ -152,12 +206,18 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
             <div className="resultado-destaque taxas">
               <div className="indicador">
                 <p className="rotulo">Taxa no período</p>
-                <p className="valor">{pct(resultado.rentabilidadeBruta)}</p>
+                <p className="valor">
+                  {pct(resultado.rentabilidadeBruta)}
+                  <Copiar rotulo="taxa no período" texto={pctPlanilha(resultado.rentabilidadeBruta)} />
+                </p>
                 <p className="nota">Equivale a {pct(resultado.taxaAnualEquivalente)} ao ano</p>
               </div>
               <div className="indicador">
                 <p className="rotulo">Em % do CDI</p>
-                <p className="valor">{numero(resultado.percentualCDIEquivalente)}% do CDI</p>
+                <p className="valor">
+                  {numero(resultado.percentualCDIEquivalente)}% do CDI
+                  <Copiar rotulo="percentual do CDI" texto={`${numero(resultado.percentualCDIEquivalente)}%`} />
+                </p>
                 <p className="nota">
                   {resultado.percentualCDIEquivalente === Number(lerNumero(percentual)) && !lerNumero(spread || "0")
                     ? "O percentual contratado"
@@ -168,6 +228,7 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
                 <p className="rotulo">Em CDI +</p>
                 <p className="valor">
                   CDI {resultado.spreadEquivalente < -0.00005 ? "−" : "+"} {numero(Math.abs(resultado.spreadEquivalente))}% a.a.
+                  <Copiar rotulo="taxa adicional ao CDI" texto={pctPlanilha(resultado.spreadEquivalente / 100)} />
                 </p>
                 <p className="nota">Taxa adicional sobre 100% do CDI</p>
               </div>
@@ -177,12 +238,11 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
               <table>
                 <tbody>
                   <tr>
-                    <td>CDI acumulado no período (referência: 100% do CDI)</td>
-                    <td>{pct(resultado.cdiPeriodo)}</td>
-                  </tr>
-                  <tr>
-                    <td>CDI médio no período, ao ano</td>
-                    <td>{pct(resultado.cdiAnualEquivalente)} a.a.</td>
+                    <td>CDI no período (100% do CDI)</td>
+                    <td>
+                      {pct(resultado.cdiPeriodo)}
+                      <Copiar rotulo="CDI no período" texto={pctPlanilha(resultado.cdiPeriodo)} />
+                    </td>
                   </tr>
                   <tr>
                     <td>Dias úteis com CDI no período</td>
@@ -192,17 +252,26 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
                     <td>Dias corridos</td>
                     <td>{resultado.diasCorridos}</td>
                   </tr>
-                  <tr>
+                  <tr className="linha-fator">
                     <td>Fator acumulado</td>
-                    <td>{resultado.fator.toLocaleString("pt-BR", { minimumFractionDigits: 8 })}</td>
+                    <td>
+                      {resultado.fator.toLocaleString("pt-BR", { minimumFractionDigits: 8 })}
+                      <Copiar rotulo="fator" texto={paraPlanilha(resultado.fator, 8)} />
+                    </td>
                   </tr>
                   <tr>
                     <td>IOF ({pct(resultado.aliquotaIOF, 0)} do rendimento)</td>
-                    <td>{brl(resultado.iof)}</td>
+                    <td>
+                      {brl(resultado.iof)}
+                      <Copiar rotulo="IOF" texto={paraPlanilha(resultado.iof, 2)} />
+                    </td>
                   </tr>
                   <tr>
                     <td>Imposto de Renda ({pct(resultado.aliquotaIR, 1)})</td>
-                    <td>{brl(resultado.ir)}</td>
+                    <td>
+                      {brl(resultado.ir)}
+                      <Copiar rotulo="Imposto de Renda" texto={paraPlanilha(resultado.ir, 2)} />
+                    </td>
                   </tr>
                 </tbody>
               </table>

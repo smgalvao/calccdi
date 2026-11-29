@@ -512,3 +512,57 @@ tbody tr:hover {
 .resultado-destaque.taxas .valor {
   font-size: 1.35rem;
 }
+
+/* Botão de copiar */
+.copiar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+.copiar:hover,
+.copiar:focus-visible {
+  color: var(--acento);
+  border-color: var(--borda);
+  background: var(--superficie);
+}
+.copiar.copiado {
+  color: var(--positivo);
+}
+.copiar-aviso:empty {
+  display: none;
+}
+.copiar-aviso {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 4px);
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--positivo);
+  color: var(--fundo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+.detalhes td .copiar {
+  width: 24px;
+  height: 24px;
+  margin-right: -6px;
+}
+.linha-fator td:last-child {
+  font-weight: 600;
+}
