@@ -504,3 +504,11 @@ tbody tr:hover {
   padding-top: 12px;
   margin-top: 20px;
 }
+
+.titulo-taxas {
+  font-size: 1rem;
+  margin: 18px 0 8px;
+}
+.resultado-destaque.taxas .valor {
+  font-size: 1.35rem;
+}

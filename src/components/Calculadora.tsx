@@ -20,6 +20,9 @@ const lerNumero = (texto: string) => {
   return Number(normal);
 };
 
+const numero = (x: number, casas = 2) =>
+  x.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
 let cacheSerie: Promise<SerieCDI> | null = null;
 const carregarSerie = () =>
   (cacheSerie ??= fetch("/dados/cdi.json")
@@ -138,9 +141,40 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
               </div>
             </div>
 
+            <h3 className="titulo-taxas">Taxas do período (brutas, antes de IR)</h3>
+            <div className="resultado-destaque taxas">
+              <div className="indicador">
+                <p className="rotulo">Taxa no período</p>
+                <p className="valor">{pct(resultado.rentabilidadeBruta)}</p>
+                <p className="nota">Equivale a {pct(resultado.taxaAnualEquivalente)} ao ano</p>
+              </div>
+              <div className="indicador">
+                <p className="rotulo">Em % do CDI</p>
+                <p className="valor">{numero(resultado.percentualCDIEquivalente)}% do CDI</p>
+                <p className="nota">
+                  {resultado.percentualCDIEquivalente === Number(lerNumero(percentual)) && !lerNumero(spread || "0")
+                    ? "O percentual contratado"
+                    : "Percentual que daria o mesmo resultado"}
+                </p>
+              </div>
+              <div className="indicador">
+                <p className="rotulo">Em CDI +</p>
+                <p className="valor">
+                  CDI {resultado.spreadEquivalente < -0.00005 ? "−" : "+"} {numero(Math.abs(resultado.spreadEquivalente))}% a.a.
+                </p>
+                <p className="nota">Taxa adicional sobre 100% do CDI</p>
+              </div>
+            </div>
+
             <div className="tabela-rolagem detalhes">
               <table>
                 <tbody>
+                  <tr>
+                    <td>CDI no período (100% do CDI)</td>
+                    <td>
+                      {pct(resultado.cdiPeriodo)} ({pct(resultado.cdiAnualEquivalente)} a.a.)
+                    </td>
+                  </tr>
                   <tr>
                     <td>Dias úteis com CDI no período</td>
                     <td>{resultado.diasUteis}</td>

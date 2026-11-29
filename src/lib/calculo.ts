@@ -29,6 +29,11 @@ export interface Resultado {
   rendimentoLiquido: number;
   rentabilidadeBruta: number; // fração do período
   rentabilidadeLiquida: number;
+  taxaAnualEquivalente: number; // rentabilidade bruta anualizada (base 252)
+  cdiPeriodo: number; // 100% do CDI no período (fração)
+  cdiAnualEquivalente: number; // 100% do CDI anualizado (base 252)
+  percentualCDIEquivalente: number; // ex.: 105 para 105% do CDI
+  spreadEquivalente: number; // % ao ano sobre 100% do CDI (CDI + x%)
   primeiroDia: string;
   ultimoDia: string;
 }
@@ -91,6 +96,34 @@ export function fatorCDI(serie: SerieCDI, inicio: string, fim: string, percentua
   };
 }
 
+/**
+ * Percentual do CDI que reproduz o fator informado no mesmo intervalo:
+ * resolve Π (1 + taxa_i × p) = fator por bisseção (a função é crescente em p).
+ */
+export function percentualEquivalente(serie: SerieCDI, inicio: string, fim: string, fator: number): number {
+  const de = indiceData(serie, inicio);
+  const ate = indiceData(serie, fim);
+  const alvo = Math.log(fator);
+  const f = (p: number) => {
+    let soma = 0;
+    for (let i = de; i < ate; i++) soma += Math.log(1 + serie[i][1] * p);
+    return soma - alvo;
+  };
+  let lo = 0;
+  let hi = 1;
+  while (f(hi) < 0 && hi < 1e4) hi *= 2;
+  for (let k = 0; k < 200 && hi - lo > 1e-12; k++) {
+    const meio = (lo + hi) / 2;
+    if (f(meio) < 0) lo = meio;
+    else hi = meio;
+  }
+  return ((lo + hi) / 2) * 100;
+}
+
+/** Spread anual sobre 100% do CDI que reproduz o fator: CDI × (1 + s)^(du/252) = fator. */
+export const spreadEquivalente = (fatorCDI100: number, fator: number, diasUteis: number) =>
+  ((fator / fatorCDI100) ** (252 / diasUteis) - 1) * 100;
+
 export class ErroCalculo extends Error {}
 
 export function calcular(serie: SerieCDI, e: Entrada): Resultado {
@@ -109,6 +142,7 @@ export function calcular(serie: SerieCDI, e: Entrada): Resultado {
   if (diasUteis === 0) throw new ErroCalculo("Não há dias úteis com CDI publicado nesse período.");
 
   const diasCorridos = diasEntre(e.inicio, e.fim);
+  const cdi100 = fatorCDI(serie, e.inicio, e.fim).fator;
   const valorBruto = arred(e.valor * fator, 2);
   const rendimentoBruto = arred(valorBruto - e.valor, 2);
   const aIOF = aliquotaIOF(diasCorridos);
@@ -131,6 +165,12 @@ export function calcular(serie: SerieCDI, e: Entrada): Resultado {
     rendimentoLiquido: arred(valorLiquido - e.valor, 2),
     rentabilidadeBruta: fator - 1,
     rentabilidadeLiquida: (valorLiquido - e.valor) / e.valor,
+    taxaAnualEquivalente: fator ** (252 / diasUteis) - 1,
+    cdiPeriodo: cdi100 - 1,
+    cdiAnualEquivalente: cdi100 ** (252 / diasUteis) - 1,
+    percentualCDIEquivalente:
+      e.spread === 0 ? e.percentualCDI : percentualEquivalente(serie, e.inicio, e.fim, fator),
+    spreadEquivalente: spreadEquivalente(cdi100, fator, diasUteis),
     primeiroDia,
     ultimoDia,
   };

@@ -118,3 +118,37 @@ describe("validação de entrada", () => {
     expect(r.ultimoDia).toBe(serie[serie.length - 1][0]);
   });
 });
+
+describe("taxas equivalentes", () => {
+  const base = { inicio: "2024-01-02", fim: "2025-01-02", spread: 0, valor: 1000 };
+
+  it("100% do CDI: equivale a CDI + 0%", () => {
+    const r = calcular(serie, { ...base, percentualCDI: 100 });
+    expect(r.percentualCDIEquivalente).toBe(100);
+    expect(r.spreadEquivalente).toBeCloseTo(0, 6);
+    expect(r.cdiPeriodo).toBeCloseTo(r.rentabilidadeBruta, 8);
+  });
+
+  it("105% do CDI: spread positivo que reproduz o mesmo fator", () => {
+    const r = calcular(serie, { ...base, percentualCDI: 105 });
+    expect(r.percentualCDIEquivalente).toBe(105);
+    expect(r.spreadEquivalente).toBeGreaterThan(0.4);
+    expect(r.spreadEquivalente).toBeLessThan(0.8);
+    const volta = calcular(serie, { ...base, percentualCDI: 100, spread: r.spreadEquivalente });
+    expect(volta.fator).toBeCloseTo(r.fator, 7);
+  });
+
+  it("CDI + 1%: percentual equivalente que reproduz o mesmo fator", () => {
+    const r = calcular(serie, { ...base, percentualCDI: 100, spread: 1 });
+    expect(r.spreadEquivalente).toBeCloseTo(1, 6);
+    expect(r.percentualCDIEquivalente).toBeGreaterThan(105);
+    expect(r.percentualCDIEquivalente).toBeLessThan(112);
+    const volta = calcular(serie, { ...base, percentualCDI: r.percentualCDIEquivalente, spread: 0 });
+    expect(volta.fator).toBeCloseTo(r.fator, 7);
+  });
+
+  it("taxa anual equivalente de um ano cheio é próxima da do período", () => {
+    const r = calcular(serie, { ...base, percentualCDI: 100 });
+    expect(r.taxaAnualEquivalente).toBeCloseTo(r.fator ** (252 / 253) - 1, 10);
+  });
+});
