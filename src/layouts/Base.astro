@@ -20,7 +20,7 @@ const caminho = Astro.url.pathname.replace(/\/$/, "") || "/";
 const ativo = (href: string) => (href === "/" ? caminho === "/" : caminho.startsWith(href.replace(/\/$/, "")));
 const menu = [
   { href: "/", texto: "Calculadora" },
-  { href: "/historico/", texto: "Histórico do CDI" },
+  { href: "/historico/", texto: "Histórico", resto: " do CDI" },
   { href: "/artigos/", texto: "Artigos" },
   { href: "/sobre/", texto: "Sobre" },
 ];
@@ -112,6 +112,7 @@ const ano = new Date().getFullYear();
                 <li>
                   <a href={m.href} aria-current={ativo(m.href) ? "page" : undefined}>
                     {m.texto}
+                    {m.resto && <span class="longo">{m.resto}</span>}
                   </a>
                 </li>
               ))

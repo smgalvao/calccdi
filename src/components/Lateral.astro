@@ -1,0 +1,72 @@
+---
+// Coluna de apoio ao lado do texto: atalho para a calculadora, CDI dos últimos anos e artigos.
+import { anos } from "../lib/dados";
+import { pct } from "../lib/calculo";
+
+interface Props {
+  /** Oculta o atalho da calculadora (na própria home). */
+  semCalculadora?: boolean;
+}
+const { semCalculadora = false } = Astro.props;
+
+const semBarra = (u: string) => u.replace(/\/+$/, "");
+const atual = Astro.url.pathname;
+const recentes = [...anos].slice(-6).reverse();
+const anoCorrente = anos[anos.length - 1].chave;
+
+const artigos = Object.values(
+  import.meta.glob<{ frontmatter: { titulo: string }; url: string }>("../pages/artigos/*.md", { eager: true }),
+)
+  .filter((a) => semBarra(a.url) !== semBarra(atual))
+  .sort((a, b) => a.frontmatter.titulo.localeCompare(b.frontmatter.titulo, "pt-BR"));
+---
+
+<aside class="lateral" aria-label="Atalhos">
+  {
+    !semCalculadora && (
+      <a class="lateral-cta" href="/">
+        <strong>Calcule o seu rendimento</strong>
+        <span>Bruto e líquido, com a taxa oficial de cada dia útil.</span>
+      </a>
+    )
+  }
+
+  <section class="lateral-bloco">
+    <h2>CDI ano a ano</h2>
+    <table class="lateral-anos">
+      <tbody>
+        {
+          recentes.map((a) => (
+            <tr>
+              <th scope="row">
+                <a href={`/cdi/${a.chave}/`} aria-current={atual.startsWith(`/cdi/${a.chave}`) ? "page" : undefined}>
+                  {a.chave}
+                </a>
+              </th>
+              <td>
+                {pct(a.acumulado)}
+                {a.chave === anoCorrente && <span class="parcial"> parcial</span>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <a class="lateral-mais" href="/historico/">Histórico completo desde 1986</a>
+  </section>
+
+  {
+    artigos.length > 0 && (
+      <section class="lateral-bloco">
+        <h2>Leia também</h2>
+        <ul>
+          {artigos.map((a) => (
+            <li>
+              <a href={`${semBarra(a.url)}/`}>{a.frontmatter.titulo}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</aside>

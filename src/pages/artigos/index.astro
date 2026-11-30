@@ -13,7 +13,8 @@ const ordem = [
   "/artigos/cdb-110-do-cdi-vale-a-pena/",
   "/artigos/cdi-selic-poupanca/",
 ];
-paginas.sort((a, b) => ordem.indexOf(a.url) - ordem.indexOf(b.url));
+const comBarra = (u: string) => `${u.replace(/\/+$/, "")}/`;
+paginas.sort((a, b) => ordem.indexOf(comBarra(a.url)) - ordem.indexOf(comBarra(b.url)));
 ---
 
 <Base
@@ -27,7 +28,7 @@ paginas.sort((a, b) => ordem.indexOf(a.url) - ordem.indexOf(b.url));
     {
       paginas.map((p) => (
         <li>
-          <a href={p.url}>
+          <a href={comBarra(p.url)}>
             <div class="cartao">
               <h3>{p.frontmatter.titulo}</h3>
               <p>{p.frontmatter.descricao}</p>

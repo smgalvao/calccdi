@@ -37,6 +37,7 @@ const schema = {
   isAccessibleForFree: true,
   license: "https://dadosabertos.bcb.gov.br/",
 };
+import Lateral from "../../components/Lateral.astro";
 ---
 
 <Base title={`CDI ${ano}: acumulado no ano e mês a mês`} description={descricao} schema={schema}>
@@ -122,6 +123,7 @@ const schema = {
     </table>
   </div>
 
+  <div class="com-lateral">
   <div class="prosa">
     <h2>O que esses números significam</h2>
     <p>
@@ -133,7 +135,6 @@ const schema = {
       Esses valores são brutos. Num CDB, o Imposto de Renda é descontado só no resgate, com alíquota entre 22,5% e 15%
       conforme o prazo. Para um período específico, com impostos, use a <a href={`/?inicio=${resumo.inicio}&fim=${proximo ? proximo.inicio : ""}`}>calculadora</a>.
     </p>
-  </div>
 
   <nav aria-label="Outros anos">
     <h2>Outros anos</h2>
@@ -146,4 +147,7 @@ const schema = {
       {vizinhos.map((a) => <li><a href={`/cdi/${a.chave}/`} aria-current={a.chave === ano ? "page" : undefined}>{a.chave}</a></li>)}
     </ul>
   </nav>
+  </div>
+  <Lateral />
+  </div>
 </Base>

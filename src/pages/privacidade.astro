@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { DATA_POLITICAS, EMAIL_CONTATO } from "../lib/site";
 import { formatarData } from "../lib/calculo";
+import Lateral from "../components/Lateral.astro";
 ---
 
 <Base
@@ -9,6 +10,7 @@ import { formatarData } from "../lib/calculo";
   description="Como o CalcCDI trata dados pessoais, cookies, publicidade do Google AdSense e estatísticas do Google Analytics, conforme a LGPD."
   semAnuncios
 >
+  <div class="com-lateral">
   <article class="prosa">
     <h1>Política de Privacidade</h1>
     <p class="pequeno">Última atualização: {formatarData(DATA_POLITICAS)}</p>
@@ -100,4 +102,6 @@ import { formatarData } from "../lib/calculo";
       Esta política pode ser atualizada. A data no topo da página indica a última revisão.
     </p>
   </article>
+  <Lateral />
+  </div>
 </Base>

@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import { EMAIL_CONTATO } from "../lib/site";
+import Lateral from "../components/Lateral.astro";
 ---
 
 <Base title="Contato" description="Fale com o CalcCDI: dúvidas, sugestões e correções." semAnuncios>
+  <div class="com-lateral">
   <article class="prosa">
     <h1>Contato</h1>
     <p class="lead">Dúvidas sobre o site, sugestões ou encontrou algum número errado? Queremos saber.</p>
@@ -19,4 +21,6 @@ import { EMAIL_CONTATO } from "../lib/site";
       Não damos recomendação de investimento individual nem temos acesso a contas em bancos ou corretoras.
     </p>
   </article>
+  <Lateral />
+  </div>
 </Base>

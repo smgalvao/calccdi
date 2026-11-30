@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { AUTOR, EMAIL_CONTATO } from "../lib/site";
+import Lateral from "../components/Lateral.astro";
 ---
 
 <Base
@@ -8,6 +9,7 @@ import { AUTOR, EMAIL_CONTATO } from "../lib/site";
   description="Quem faz o CalcCDI, de onde vêm os dados do CDI e como os cálculos são feitos."
   semAnuncios
 >
+  <div class="com-lateral">
   <article class="prosa">
     <h1>Sobre o CalcCDI</h1>
     <p class="lead">
@@ -69,4 +71,6 @@ import { AUTOR, EMAIL_CONTATO } from "../lib/site";
       veja a página de <a href="/contato/">contato</a>.
     </p>
   </article>
+  <Lateral />
+  </div>
 </Base>

@@ -25,12 +25,14 @@ const schema = {
   },
   publisher: { "@type": "Organization", name: "CalcCDI", url: "https://calccdi.com.br/" },
 };
+import Lateral from "../components/Lateral.astro";
 ---
 
 <Base title={frontmatter.titulo} description={frontmatter.descricao} schema={schema}>
   <nav class="migalhas" aria-label="Você está em">
     <a href="/">Início</a> › <a href="/artigos/">Artigos</a>
   </nav>
+  <div class="com-lateral">
   <article class="prosa">
     <h1>{frontmatter.titulo}</h1>
     <p class="pequeno">
@@ -42,4 +44,6 @@ const schema = {
       cada dia útil e já desconta IR e IOF.
     </aside>
   </article>
+  <Lateral />
+  </div>
 </Base>

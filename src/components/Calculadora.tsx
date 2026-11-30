@@ -169,13 +169,12 @@ export default function Calculadora({ ultimoDia, inicioPadrao }: Props) {
           <input id="spread" inputMode="decimal" value={spread} onChange={(e) => setSpread(e.target.value)} />
           <p className="ajuda">Para títulos "CDI + x%". Deixe 0 se não houver.</p>
         </div>
+        <div className="campo campo-acao">
+          <button className="botao" type="submit" disabled={calculando}>
+            {calculando ? "Calculando…" : "Calcular rendimento"}
+          </button>
+        </div>
       </div>
-
-      <p style={{ marginTop: 18 }}>
-        <button className="botao" type="submit" disabled={calculando}>
-          {calculando ? "Calculando…" : "Calcular rendimento"}
-        </button>
-      </p>
 
       <div aria-live="polite">
         {erro && <p className="erro">{erro}</p>}

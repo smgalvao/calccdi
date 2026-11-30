@@ -2,9 +2,11 @@
 import Base from "../layouts/Base.astro";
 import { DATA_POLITICAS, EMAIL_CONTATO } from "../lib/site";
 import { formatarData } from "../lib/calculo";
+import Lateral from "../components/Lateral.astro";
 ---
 
 <Base title="Termos de Uso" description="Condições de uso do CalcCDI, limites de responsabilidade e origem dos dados." semAnuncios>
+  <div class="com-lateral">
   <article class="prosa">
     <h1>Termos de Uso</h1>
     <p class="pequeno">Última atualização: {formatarData(DATA_POLITICAS)}</p>
@@ -58,4 +60,6 @@ import { formatarData } from "../lib/calculo";
       pelas leis brasileiras.
     </p>
   </article>
+  <Lateral />
+  </div>
 </Base>

@@ -8,6 +8,7 @@ const anosReal = anos.filter((a) => Number(a.chave) >= ANO_INICIAL_PAGINAS);
 const ultimos24Meses = meses.slice(-24).reverse();
 const anoAtual = anos[anos.length - 1].chave;
 const tabelaAnos = [...anos].reverse();
+import Lateral from "../components/Lateral.astro";
 ---
 
 <Base
@@ -100,6 +101,7 @@ const tabelaAnos = [...anos].reverse();
     </table>
   </div>
 
+  <div class="com-lateral">
   <div class="prosa">
     <h2>Como ler esta tabela</h2>
     <p>
@@ -116,5 +118,7 @@ const tabelaAnos = [...anos].reverse();
       Fonte: Banco Central do Brasil, SGS, série 12 (taxa DI diária). Para calcular o rendimento entre duas datas
       quaisquer, use a <a href="/">calculadora</a>.
     </p>
+  </div>
+  <Lateral />
   </div>
 </Base>
