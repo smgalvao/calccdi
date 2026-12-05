@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Como calcular o rendimento do CDI (com fórmula e exemplo) | CalcCDI</title>
+    <meta name="description" content="Passo a passo para calcular quanto rende um investimento atrelado ao CDI: taxa diária, fator acumulado, percentual do CDI, CDI + spread, IR e IOF, com exemplo real.">
+    <link rel="canonical" href="https://calccdi.com.br/artigos/como-calcular-rendimento-cdi/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo.png">
+    <meta property="og:image" content="https://calccdi.com.br/logo.png">
+    <meta name="theme-color" content="#1d5fb4">
+    <meta name="google-adsense-account" content="ca-pub-3017453632131747">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="CalcCDI">
+    <meta property="og:title" content="Como calcular o rendimento do CDI (com fórmula e exemplo) | CalcCDI">
+    <meta property="og:description" content="Passo a passo para calcular quanto rende um investimento atrelado ao CDI: taxa diária, fator acumulado, percentual do CDI, CDI + spread, IR e IOF, com exemplo real.">
+    <meta property="og:url" content="https://calccdi.com.br/artigos/como-calcular-rendimento-cdi/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Como calcular o rendimento do CDI (com fórmula e exemplo)","description":"Passo a passo para calcular quanto rende um investimento atrelado ao CDI: taxa diária, fator acumulado, percentual do CDI, CDI + spread, IR e IOF, com exemplo real.","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"pt-BR","mainEntityOfPage":"https://calccdi.com.br/artigos/como-calcular-rendimento-cdi/","author":{"@type":"Person","name":"Samuel Motta Galvão","jobTitle":"Executivo de Tesouraria e Mercado de Capitais","url":"https://calccdi.com.br/sobre/","sameAs":["https://www.linkedin.com/in/samuelmottagalvao"]},"publisher":{"@type":"Organization","name":"CalcCDI","url":"https://calccdi.com.br/"}}</script>
+
+    
+    <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("consent", "default", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+            region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],
+          });
+          gtag("consent", "default", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        </script>
+    
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-P5J576P0C7"></script><script>(function(){const GA = "G-P5J576P0C7";
+
+            gtag("js", new Date());
+            gtag("config", GA);
+          })();</script>
+        
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3017453632131747" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/_astro/Base.DWKM7gVM.css"></head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="container topo-linha">
+        <a class="marca" href="/" aria-label="CalcCDI, página inicial">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="var(--acento)"></rect>
+            <path d="M8 22 L14 15 L18 18 L24 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Calc<strong>CDI</strong></span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li>
+                  <a href="/">
+                    Calculadora
+                    
+                  </a>
+                </li><li>
+                  <a href="/historico/">
+                    Histórico
+                    <span class="longo"> do CDI</span>
+                  </a>
+                </li><li>
+                  <a href="/artigos/" aria-current="page">
+                    Artigos
+                    
+                  </a>
+                </li><li>
+                  <a href="/sobre/">
+                    Sobre
+                    
+                  </a>
+                </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container">
+      
+  <nav class="migalhas" aria-label="Você está em">
+    <a href="/">Início</a> › <a href="/artigos/">Artigos</a>
+  </nav>
+  <div class="com-lateral">
+  <article class="prosa">
+    <h1>Como calcular o rendimento do CDI (com fórmula e exemplo)</h1>
+    <p class="pequeno">
+      Por <a href="/sobre/">Samuel Motta Galvão</a> · Atualizado em 29/11/2026
+    </p>
+    <p>Saber que um CDB “rende 100% do CDI” não diz quanto dinheiro você vai ter no resgate. O CDI muda quase todo mês, e o rendimento é calculado dia a dia. Este artigo mostra a conta completa, a mesma que a <a href="/">calculadora do CalcCDI</a> faz.</p>
+<h2 id="1-transformar-a-taxa-anual-em-diária">1. Transformar a taxa anual em diária</h2>
+<p>O CDI é divulgado ao ano, na base de 252 dias úteis. Para cada dia útil, a taxa diária é:</p>
+<pre class="formula">taxa diária = (1 + CDI anual)^(1/252) − 1</pre>
+<p>Com o CDI a 14,65% ao ano, por exemplo: (1,1465)^(1/252) − 1 = 0,054266% ao dia. O Banco Central já publica a taxa diária pronta, com seis casas decimais, e é esse número que usamos.</p>
+<h2 id="2-aplicar-o-percentual-contratado">2. Aplicar o percentual contratado</h2>
+<p>Se o título rende um percentual do CDI, cada dia útil é multiplicado por:</p>
+<pre class="formula">fator do dia = 1 + taxa diária × (percentual / 100)</pre>
+<p>A 110% do CDI e com a taxa acima: 1 + 0,00054266 × 1,10 = 1,000596926.</p>
+<p>Repare que o percentual multiplica a <strong>taxa diária</strong>, não a anual. Por isso 110% do CDI não é exatamente “CDI anual × 1,1”: o efeito dos juros compostos faz a taxa anual equivalente ficar um pouco acima disso.</p>
+<h2 id="3-multiplicar-todos-os-dias-do-período">3. Multiplicar todos os dias do período</h2>
+<p>O fator acumulado é o produto dos fatores de cada dia útil entre a aplicação e o resgate:</p>
+<pre class="formula">fator acumulado = fator(dia 1) × fator(dia 2) × … × fator(último dia)</pre>
+<p>O dia da aplicação conta e o dia do resgate não, porque o dinheiro rende “de um dia para o outro”. O valor bruto no resgate é:</p>
+<pre class="formula">valor bruto = valor aplicado × fator acumulado (truncado nos centavos)</pre>
+<h2 id="4-títulos-cdi--x">4. Títulos “CDI + x%”</h2>
+<p>Quando o título paga o CDI mais uma taxa fixa, o adicional é capitalizado pelos mesmos dias úteis:</p>
+<pre class="formula">fator total = fator do CDI × (1 + x)^(dias úteis / 252)</pre>
+<h2 id="5-descontar-os-impostos">5. Descontar os impostos</h2>
+<p>Em CDB, RDB e LC, o rendimento paga Imposto de Renda no resgate, com alíquota que cai conforme o prazo (em dias corridos):</p>
+<table>
+<thead>
+<tr>
+<th>Prazo da aplicação</th>
+<th>Alíquota de IR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Até 180 dias</td>
+<td>22,5%</td>
+</tr>
+<tr>
+<td>De 181 a 360 dias</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>De 361 a 720 dias</td>
+<td>17,5%</td>
+</tr>
+<tr>
+<td>Acima de 720 dias</td>
+<td>15%</td>
+</tr>
+</tbody>
+</table>
+<p>Se o resgate acontecer antes de 30 dias, há também <strong>IOF</strong>, que começa em 96% do rendimento no primeiro dia e cai até zero no 30º. O IOF é descontado antes, e o IR incide sobre o que sobra. Os detalhes estão no artigo sobre <a href="/artigos/imposto-de-renda-renda-fixa/">IR e IOF na renda fixa</a>.</p>
+<p>LCI, LCA, CRI e CRA são isentos de IR para pessoa física: para eles, o valor bruto já é o líquido.</p>
+<h2 id="exemplo-com-números-reais">Exemplo com números reais</h2>
+<p>R$ 1.000 aplicados a 100% do CDI de 2 de janeiro de 2024 a 2 de janeiro de 2025:</p>
+<ul>
+<li>Foram <strong>253 dias úteis</strong> com CDI no período.</li>
+<li>O fator acumulado foi <strong>1,10875983</strong>, ou seja, 10,88% de rendimento bruto.</li>
+<li>Valor bruto: R$ 1.000 × 1,10875983 = R$ 1.108,75983, que fica <strong>R$ 1.108,75</strong> (como na calculadora da B3, o valor é truncado nos centavos, sem arredondar).</li>
+<li>Prazo de 366 dias corridos: IR de 17,5% sobre R$ 108,75 = R$ 19,03.</li>
+<li>Valor líquido: <strong>R$ 1.089,72</strong>.</li>
+</ul>
+<p>Você pode conferir esse resultado na <a href="/?valor=1.000,00&amp;inicio=2024-01-02&amp;fim=2025-01-02&amp;cdi=100&amp;spread=0">calculadora</a>.</p>
+<h2 id="por-que-fazer-a-conta-com-as-taxas-diárias">Por que fazer a conta com as taxas diárias</h2>
+<p>Usar só a taxa “de hoje” para projetar o passado dá resultado errado sempre que a Selic mudou no período, e em quase todo ano ela muda. Em 2024, por exemplo, o CDI começou o ano perto de 11,65% e terminou acima de 12%. A conta dia a dia é a única que reproduz o que o banco credita na sua conta.</p>
+
+    <aside class="cartao" style="margin-top: 32px">
+      <strong>Faça a conta com os seus números.</strong> A <a href="/">calculadora do CDI</a> usa a taxa oficial de
+      cada dia útil e já desconta IR e IOF.
+    </aside>
+  </article>
+  <aside class="lateral" aria-label="Atalhos">
+  <a class="lateral-cta" href="/">
+        <strong>Calcule o seu rendimento</strong>
+        <span>Bruto e líquido, com a taxa oficial de cada dia útil.</span>
+      </a>
+
+  <section class="lateral-bloco">
+    <h2>CDI ano a ano</h2>
+    <table class="lateral-anos">
+      <tbody>
+        <tr>
+              <th scope="row">
+                <a href="/cdi/2026/">
+                  2026
+                </a>
+              </th>
+              <td>
+                13,00%
+                <span class="parcial"> parcial</span>
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2025/">
+                  2025
+                </a>
+              </th>
+              <td>
+                14,32%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2024/">
+                  2024
+                </a>
+              </th>
+              <td>
+                10,88%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2023/">
+                  2023
+                </a>
+              </th>
+              <td>
+                13,04%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2022/">
+                  2022
+                </a>
+              </th>
+              <td>
+                12,39%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2021/">
+                  2021
+                </a>
+              </th>
+              <td>
+                4,42%
+                
+              </td>
+            </tr>
+      </tbody>
+    </table>
+    <a class="lateral-mais" href="/historico/">Histórico completo desde 1986</a>
+  </section>
+
+  <section class="lateral-bloco">
+        <h2>Leia também</h2>
+        <ul>
+          <li>
+              <a href="/artigos/cdb-110-do-cdi-vale-a-pena/">CDB de 110% do CDI vale a pena? Como comparar com LCI, LCA e outros CDBs</a>
+            </li><li>
+              <a href="/artigos/cdi-selic-poupanca/">CDI, Selic e poupança: qual a diferença e qual rende mais</a>
+            </li><li>
+              <a href="/artigos/imposto-de-renda-renda-fixa/">IR e IOF na renda fixa: tabela regressiva e como calcular</a>
+            </li><li>
+              <a href="/artigos/o-que-e-cdi/">O que é o CDI e como ele afeta seus investimentos</a>
+            </li>
+        </ul>
+      </section>
+</aside>
+  </div>
+
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-grade">
+        <div>
+          <p class="rodape-marca">Calc<strong>CDI</strong></p>
+          <p class="pequeno">
+            Calculadora e histórico do CDI com dados oficiais do Banco Central do Brasil (SGS, série 12),
+            atualizados todo dia útil.
+          </p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul class="rodape-links">
+            <li><a href="/">Calculadora</a></li>
+            <li><a href="/historico/">Histórico do CDI</a></li>
+            <li><a href="/artigos/">Artigos</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+            <li><a href="/contato/">Contato</a></li>
+            <li><a href="/privacidade/">Política de Privacidade</a></li>
+            <li><a href="/termos/">Termos de Uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container">
+        <p class="pequeno aviso-legal">
+          As informações deste site têm caráter educativo e não são recomendação de investimento.
+          Confira sempre as condições do seu produto com a instituição financeira. © 2026 CalcCDI.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

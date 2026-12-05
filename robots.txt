@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calccdi.com.br/sitemap-index.xml

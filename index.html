@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora CDI: quanto rende seu investimento | CalcCDI</title>
+    <meta name="description" content="Calcule quanto rendeu um investimento atrelado ao CDI entre duas datas, com IR e IOF, usando a taxa oficial do Banco Central. Grátis e atualizado todo dia útil.">
+    <link rel="canonical" href="https://calccdi.com.br/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo.png">
+    <meta property="og:image" content="https://calccdi.com.br/logo.png">
+    <meta name="theme-color" content="#1d5fb4">
+    <meta name="google-adsense-account" content="ca-pub-3017453632131747">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="CalcCDI">
+    <meta property="og:title" content="Calculadora CDI: quanto rende seu investimento | CalcCDI">
+    <meta property="og:description" content="Calcule quanto rendeu um investimento atrelado ao CDI entre duas datas, com IR e IOF, usando a taxa oficial do Banco Central. Grátis e atualizado todo dia útil.">
+    <meta property="og:url" content="https://calccdi.com.br/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"CalcCDI — Calculadora de rendimento do CDI","url":"https://calccdi.com.br/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como a calculadora chega no valor?","acceptedAnswer":{"@type":"Answer","text":"Ela multiplica, dia a dia, o fator (1 + CDI do dia × percentual contratado) de cada dia útil entre a aplicação e o resgate, usando a taxa oficial publicada pelo Banco Central. O dia da aplicação rende; o dia do resgate não. Veja a fórmula completa em \"Como calcular o rendimento do CDI\"."}},{"@type":"Question","name":"Por que o valor líquido é menor que o bruto?","acceptedAnswer":{"@type":"Answer","text":"Em CDB, RDB e LC há Imposto de Renda sobre o rendimento, com alíquota regressiva: 22,5% até 180 dias, 20% até 360 dias, 17,5% até 720 dias e 15% acima disso. Resgates com menos de 30 dias também pagam IOF, que começa em 96% do rendimento e cai até zero no 30º dia."}},{"@type":"Question","name":"Serve para LCI, LCA e poupança?","acceptedAnswer":{"@type":"Answer","text":"Para LCI, LCA, CRI e CRA atrelados ao CDI, sim: esses títulos são isentos de IR para pessoa física, então use o valor bruto. A poupança não segue o CDI (ela rende 70% da Selic mais TR quando a Selic está até 8,5% ao ano, ou 0,5% ao mês mais TR acima disso)."}},{"@type":"Question","name":"De onde vêm os dados?","acceptedAnswer":{"@type":"Answer","text":"Da série 12 do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central, que publica a taxa DI diária desde 1986. O site atualiza os dados todo dia útil; o último CDI disponível é de 04/12/2026."}}]}]</script>
+
+    
+    <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("consent", "default", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+            region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],
+          });
+          gtag("consent", "default", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+        </script>
+    
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-P5J576P0C7"></script><script>(function(){const GA = "G-P5J576P0C7";
+
+            gtag("js", new Date());
+            gtag("config", GA);
+          })();</script>
+        
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3017453632131747" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/_astro/Base.DWKM7gVM.css"></head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="container topo-linha">
+        <a class="marca" href="/" aria-label="CalcCDI, página inicial">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="var(--acento)"></rect>
+            <path d="M8 22 L14 15 L18 18 L24 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Calc<strong>CDI</strong></span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li>
+                  <a href="/" aria-current="page">
+                    Calculadora
+                    
+                  </a>
+                </li><li>
+                  <a href="/historico/">
+                    Histórico
+                    <span class="longo"> do CDI</span>
+                  </a>
+                </li><li>
+                  <a href="/artigos/">
+                    Artigos
+                    
+                  </a>
+                </li><li>
+                  <a href="/sobre/">
+                    Sobre
+                    
+                  </a>
+                </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container">
+      
+  <h1>Calculadora de rendimento do CDI</h1>
+  <p class="lead">
+    Descubra quanto rendeu um CDB, LCI, LCA ou qualquer aplicação pós-fixada entre duas datas, com o valor bruto e o
+    líquido de IR e IOF.
+  </p>
+
+  <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z5KydV" prefix="r1" component-url="/_astro/Calculadora.CfY3hPjF.js" component-export="default" renderer-url="/_astro/client.9eYJzKoD.js" props="{&quot;ultimoDia&quot;:[0,&quot;2026-12-04&quot;],&quot;inicioPadrao&quot;:[0,&quot;2025-12-04&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Calculadora&quot;,&quot;value&quot;:true}" await-children><form class="cartao" noValidate=""><div class="campos"><div class="campo"><label for="valor">Valor aplicado (R$)</label><input id="valor" inputMode="decimal" value="10.000,00"/></div><div class="campo"><label for="inicio">Data da aplicação</label><input id="inicio" type="date" min="1986-03-06" value="2025-12-04"/></div><div class="campo"><label for="fim">Data do resgate</label><input id="fim" type="date" value="2026-12-05"/></div><div class="campo"><label for="percentual">Percentual do CDI (%)</label><input id="percentual" inputMode="decimal" value="100"/><p class="ajuda">Ex.: 100 para um CDB de 100% do CDI, 110 para 110%.</p></div><div class="campo"><label for="spread">Taxa adicional (% ao ano)</label><input id="spread" inputMode="decimal" value="0"/><p class="ajuda">Para títulos &quot;CDI + x%&quot;. Deixe 0 se não houver.</p></div><div class="campo campo-acao"><button class="botao" type="submit">Calcular rendimento</button></div></div><div aria-live="polite"></div></form><!--astro:end--></astro-island>
+
+  <section class="indicadores" aria-label="CDI em números">
+    <div class="indicador">
+      <p class="rotulo">CDI hoje (ao ano)</p>
+      <p class="valor">13,65%</p>
+      <p class="nota">Taxa de 04/12/2026</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em 12 meses</p>
+      <p class="valor">14,13%</p>
+      <p class="nota">Até 04/12/2026</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em 2026</p>
+      <p class="valor">13,00%</p>
+      <p class="nota">231 dias úteis</p>
+    </div>
+    <div class="indicador">
+      <p class="rotulo">Acumulado em 2025</p>
+      <p class="valor">14,32%</p>
+      <p class="nota"><a href="/cdi/2025/">Ver mês a mês</a></p>
+    </div>
+  </section>
+
+  <div class="com-lateral">
+  <div class="prosa">
+    <h2>O que é o CDI e por que ele importa</h2>
+    <p>
+      O CDI (Certificado de Depósito Interbancário) é a taxa média dos empréstimos de um dia entre bancos. Na prática,
+      ela anda colada na Selic e serve de referência para a maior parte da renda fixa brasileira: quando um CDB promete
+      "110% do CDI", ele vai render 110% dessa taxa em cada dia útil.
+    </p>
+    <p>
+      Como o CDI muda com o tempo, não dá para calcular o rendimento com uma taxa só. Esta calculadora usa a taxa
+      publicada para cada dia do período, exatamente como os bancos fazem. Para entender o passo a passo, leia
+      <a href="/artigos/como-calcular-rendimento-cdi/">como calcular o rendimento do CDI</a>, ou veja o
+      <a href="/historico/">histórico completo do CDI desde 1986</a>.
+    </p>
+
+    <h2>Perguntas frequentes</h2>
+    
+          <h3>Como a calculadora chega no valor?</h3>
+          <p>Ela multiplica, dia a dia, o fator (1 + CDI do dia × percentual contratado) de cada dia útil entre a aplicação e o resgate, usando a taxa oficial publicada pelo Banco Central. O dia da aplicação rende; o dia do resgate não. Veja a fórmula completa em &quot;Como calcular o rendimento do CDI&quot;.</p>
+        
+          <h3>Por que o valor líquido é menor que o bruto?</h3>
+          <p>Em CDB, RDB e LC há Imposto de Renda sobre o rendimento, com alíquota regressiva: 22,5% até 180 dias, 20% até 360 dias, 17,5% até 720 dias e 15% acima disso. Resgates com menos de 30 dias também pagam IOF, que começa em 96% do rendimento e cai até zero no 30º dia.</p>
+        
+          <h3>Serve para LCI, LCA e poupança?</h3>
+          <p>Para LCI, LCA, CRI e CRA atrelados ao CDI, sim: esses títulos são isentos de IR para pessoa física, então use o valor bruto. A poupança não segue o CDI (ela rende 70% da Selic mais TR quando a Selic está até 8,5% ao ano, ou 0,5% ao mês mais TR acima disso).</p>
+        
+          <h3>De onde vêm os dados?</h3>
+          <p>Da série 12 do Sistema Gerenciador de Séries Temporais (SGS) do Banco Central, que publica a taxa DI diária desde 1986. O site atualiza os dados todo dia útil; o último CDI disponível é de 04/12/2026.</p>
+        
+  </div>
+  <aside class="lateral" aria-label="Atalhos">
+  
+
+  <section class="lateral-bloco">
+    <h2>CDI ano a ano</h2>
+    <table class="lateral-anos">
+      <tbody>
+        <tr>
+              <th scope="row">
+                <a href="/cdi/2026/">
+                  2026
+                </a>
+              </th>
+              <td>
+                13,00%
+                <span class="parcial"> parcial</span>
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2025/">
+                  2025
+                </a>
+              </th>
+              <td>
+                14,32%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2024/">
+                  2024
+                </a>
+              </th>
+              <td>
+                10,88%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2023/">
+                  2023
+                </a>
+              </th>
+              <td>
+                13,04%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2022/">
+                  2022
+                </a>
+              </th>
+              <td>
+                12,39%
+                
+              </td>
+            </tr><tr>
+              <th scope="row">
+                <a href="/cdi/2021/">
+                  2021
+                </a>
+              </th>
+              <td>
+                4,42%
+                
+              </td>
+            </tr>
+      </tbody>
+    </table>
+    <a class="lateral-mais" href="/historico/">Histórico completo desde 1986</a>
+  </section>
+
+  <section class="lateral-bloco">
+        <h2>Leia também</h2>
+        <ul>
+          <li>
+              <a href="/artigos/cdb-110-do-cdi-vale-a-pena/">CDB de 110% do CDI vale a pena? Como comparar com LCI, LCA e outros CDBs</a>
+            </li><li>
+              <a href="/artigos/cdi-selic-poupanca/">CDI, Selic e poupança: qual a diferença e qual rende mais</a>
+            </li><li>
+              <a href="/artigos/como-calcular-rendimento-cdi/">Como calcular o rendimento do CDI (com fórmula e exemplo)</a>
+            </li><li>
+              <a href="/artigos/imposto-de-renda-renda-fixa/">IR e IOF na renda fixa: tabela regressiva e como calcular</a>
+            </li><li>
+              <a href="/artigos/o-que-e-cdi/">O que é o CDI e como ele afeta seus investimentos</a>
+            </li>
+        </ul>
+      </section>
+</aside>
+  </div>
+
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape-grade">
+        <div>
+          <p class="rodape-marca">Calc<strong>CDI</strong></p>
+          <p class="pequeno">
+            Calculadora e histórico do CDI com dados oficiais do Banco Central do Brasil (SGS, série 12),
+            atualizados todo dia útil.
+          </p>
+        </div>
+        <nav aria-label="Rodapé">
+          <ul class="rodape-links">
+            <li><a href="/">Calculadora</a></li>
+            <li><a href="/historico/">Histórico do CDI</a></li>
+            <li><a href="/artigos/">Artigos</a></li>
+            <li><a href="/sobre/">Sobre</a></li>
+            <li><a href="/contato/">Contato</a></li>
+            <li><a href="/privacidade/">Política de Privacidade</a></li>
+            <li><a href="/termos/">Termos de Uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="container">
+        <p class="pequeno aviso-legal">
+          As informações deste site têm caráter educativo e não são recomendação de investimento.
+          Confira sempre as condições do seu produto com a instituição financeira. © 2026 CalcCDI.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
